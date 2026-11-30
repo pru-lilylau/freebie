@@ -30,9 +30,12 @@
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:24px}
-.by{font-size:13px;color:var(--muted);letter-spacing:.04em}
-.by b{color:var(--gold-deep)}
-h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,7vw,38px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+.me{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;max-width:100%}
+.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);flex:0 0 auto}
+.me span{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.me b{font-size:14px}
+.me small{font-size:12px;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,7vw,38px);line-height:1.25;margin:16px 0 10px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--gold-deep)}
 h2{font-size:19px;font-weight:900;margin:0;text-wrap:balance}
 p{margin:0}
@@ -77,7 +80,7 @@ p{margin:0}
 
 <main class="wrap">
   <header>
-    <div class="by">by <b>@pru_lilylau</b> · 會計師媽媽 Lily</div>
+    <a class="me" href="https://www.instagram.com/pru_lilylau/" target="_blank" rel="noopener"><img src="assets/avatar.jpg" alt="Lily Lau" width="40" height="40"><span><b>會計師媽媽 Lily</b><small>持牌會計師 × 保險理財顧問 · @pru_lilylau</small></span></a>
     <h1>孩子保障<br><em>Checklist</em></h1>
     <p class="lead">逐項剔選，三分鐘了解孩子的保障還欠甚麼。剔選紀錄只會儲存在你的裝置。</p>
   </header>
