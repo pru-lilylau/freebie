@@ -6,16 +6,16 @@
 :root{
   --bg:#F8F1E4; --surface:#FFFCF6; --ink:#4A3426; --muted:#86705F; --line:#E7DAC3;
   --gold:#C9A24A; --gold-deep:#9A7526; --gold-soft:#F3E6C6; --brown:#4A3426; --on-brown:#FBF4E6;
-  --code:#FFFDF8;
+  --code:#FFFDF8; --cta-bg:#4A3426; --cta-fg:#FBF4E6; --cta-muted:#E3D3BC;
   --f-display:"Fredoka","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   --f-body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
-  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22; --brown:#F5EADA; --on-brown:#2A1E17; --code:#30231B; color-scheme:dark}}
+  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22; --brown:#F5EADA; --on-brown:#2A1E17; --code:#30231B; --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
-  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22; --brown:#F5EADA; --on-brown:#2A1E17; --code:#30231B; color-scheme:dark}
+  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22; --brown:#F5EADA; --on-brown:#2A1E17; --code:#30231B; --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
 .wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
@@ -59,13 +59,17 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .say{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;margin-top:8px;font-size:14px}
 .say span{min-width:0}
 
-.cta{background:var(--gold-soft);border:1px solid var(--gold);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.cta .who{font-size:13px;font-weight:700;color:var(--gold-deep);letter-spacing:.04em}
-.cta h2{margin:0;font-size:21px}
-.cta ul{margin:0;padding-left:20px;font-size:15px}
-.cta .kw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cta .key{font-family:var(--f-display);font-weight:600;font-size:22px;background:var(--surface);border:1px solid var(--gold);border-radius:10px;padding:4px 14px}
-.cta a.ig{color:var(--ink);font-weight:700}
+.cta{background:var(--cta-bg);color:var(--cta-fg);border:1px solid var(--gold);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cta .avatar{width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.3);flex:0 0 auto}
+.cta .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cta .who{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.cta h2{margin:0;font-size:20px;color:var(--cta-fg)}
+.cta p{color:var(--cta-muted);font-size:14.5px;max-width:34em}
+.cta ul{margin:0;padding-left:20px;font-size:14.5px;text-align:left;color:var(--cta-fg);max-width:30em}
+.cta .kw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:4px}
+.cta .key{font-family:var(--f-display);font-weight:600;font-size:22px;background:var(--cta-fg);color:#4A3426;border-radius:10px;padding:4px 14px}
+.cta .btn.sm{background:var(--gold);color:#3A2818}
+.cta a.ig{color:var(--gold);font-weight:700}
 .legal{font-size:12px;color:var(--muted);text-align:center}
 @media (max-width:480px){.fields{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -120,6 +124,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
   </section>
 
   <section class="cta" aria-labelledby="c-h">
+    <div class="avatar"><img src="assets/avatar.jpg" alt="Lily Lau" width="76" height="76"></div>
     <div class="who">會計師媽媽 Lily 的小提醒</div>
     <h2 id="c-h">流程表幫助孩子養成習慣，保障也是越早規劃越安心</h2>
     <p>我自己也是三歲孩子的媽媽，明白父母總想把孩子的事情提早安排好。我整理了一份「孩子保障 Checklist」，三分鐘即可看完：</p>
