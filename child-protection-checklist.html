@@ -1,0 +1,142 @@
+<title>孩子保障 Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one phone-width column; sticky progress bar, five checklist groups, avatar CTA card at the end */
+:root{
+  --bg:#F8F1E4; --surface:#FFFCF6; --ink:#4A3426; --muted:#86705F; --line:#E7DAC3;
+  --gold:#C9A24A; --gold-deep:#9A7526; --gold-soft:#F3E6C6;
+  --cta-bg:#4A3426; --cta-fg:#FBF4E6; --cta-muted:#E3D3BC;
+  --f-display:"Fredoka","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+  --f-body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
+  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22;
+  --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
+  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22;
+  --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:24px}
+.by{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.by b{color:var(--gold-deep)}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,7vw,38px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold-deep)}
+h2{font-size:19px;font-weight:900;margin:0;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted)}
+
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.count{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px}
+.ghead{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.ghead .n{font-family:var(--f-display);font-weight:600;color:var(--gold-deep);font-size:15px}
+.gnote{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.item{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:12px 0;border-top:1px dashed var(--line);cursor:pointer}
+.item:first-of-type{border-top:0}
+.item input{appearance:none;width:22px;height:22px;border:2px solid var(--gold);border-radius:6px;margin:2px 0 0;background:var(--surface);cursor:pointer;display:grid;place-content:center}
+.item input:checked{background:var(--gold)}
+.item input:checked::after{content:"";width:6px;height:11px;border:solid #3A2818;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item input:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.item > span{min-width:0}
+.item b{display:block;font-size:15.5px}
+.item small{display:block;color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:2px}
+.item input:checked + span b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold)}
+.acct{background:var(--gold-soft);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:13px;color:var(--ink)}
+.acct::before{content:"會計師提提你：";font-weight:700;color:var(--gold-deep)}
+
+.reset{align-self:center;font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+
+.cta{background:var(--cta-bg);color:var(--cta-fg);border:1px solid var(--gold);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cta .avatar{width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cta .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cta .who{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.cta h2{color:var(--cta-fg);font-size:20px}
+.cta p{color:var(--cta-muted);font-size:14.5px;max-width:34em}
+.cta a{color:var(--gold);font-weight:700}
+.legal{font-size:12px;color:var(--muted);line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="by">by <b>@pru_lilylau</b> · 會計師媽媽 Lily</div>
+    <h1>孩子保障<br><em>Checklist</em></h1>
+    <p class="lead">逐項剔選，三分鐘了解孩子的保障還欠甚麼。剔選紀錄只會儲存在你的裝置。</p>
+  </header>
+
+  <div class="progress" aria-live="polite"><div class="bar"><i id="bar"></i></div><span class="count" id="count">已確認 0 / 0</span></div>
+
+  <section class="group">
+    <div class="ghead"><span class="n">01</span><h2>住院醫療保障</h2></div>
+    <p class="gnote">孩子入院的機會比想像中高，發燒、肺炎、腸胃炎都可能需要住院觀察。</p>
+    <label class="item"><input type="checkbox" id="c1"><span><b>孩子有獨立的住院醫療保障</b><small>不只依靠公司醫療或公立醫院。公立醫院收費低，但非緊急情況下的輪候時間可以很長。</small></span></label>
+    <label class="item"><input type="checkbox" id="c2"><span><b>清楚病房級別</b><small>大房、半私家還是私家房？級別越高，保費一般越高，按家庭預算取捨。</small></span></label>
+    <label class="item"><input type="checkbox" id="c3"><span><b>清楚自付費（墊底費）</b><small>選擇自付費可以降低保費，但入院時要先自行承擔該金額。</small></span></label>
+    <label class="item"><input type="checkbox" id="c4"><span><b>清楚是否保證續保</b><small>小朋友長大後健康狀況可能改變，保證續保可避免日後因病而失去保障。</small></span></label>
+    <label class="item"><input type="checkbox" id="c5"><span><b>了解先天性疾病的保障條款</b><small>不同計劃對先天性疾病的保障有不同條件（例如確診年齡），投保前要看清楚。</small></span></label>
+    <label class="item"><input type="checkbox" id="c6"><span><b>知道門診是否包括在內</b><small>大部分住院計劃不包括普通科或兒科門診，小朋友經常看醫生的話，要另外考慮。</small></span></label>
+  </section>
+
+  <section class="group">
+    <div class="ghead"><span class="n">02</span><h2>危疾保障</h2></div>
+    <p class="gnote">醫療保險支付醫療費，危疾保險則一筆過賠償，用來應付父母停工照顧、復康等額外開支。</p>
+    <label class="item"><input type="checkbox" id="c7"><span><b>孩子有危疾保障</b><small>不少計劃設有兒童疾病保障，投保時留意涵蓋哪些兒童常見疾病。</small></span></label>
+    <label class="item"><input type="checkbox" id="c8"><span><b>保額足以應付父母停工照顧</b><small>簡單計算：父母一方月入 × 12 至 24 個月，作為保額的參考起點。</small></span></label>
+    <label class="item"><input type="checkbox" id="c9"><span><b>清楚是否包括早期危疾及多次賠償</b><small>早期病況也有賠償，或癌症等疾病可多次索償，保障會較全面，但保費亦會不同。</small></span></label>
+  </section>
+
+  <section class="group">
+    <div class="ghead"><span class="n">03</span><h2>意外保障</h2></div>
+    <label class="item"><input type="checkbox" id="c10"><span><b>有意外門診及骨折保障</b><small>小朋友跌傷、扭傷十分常見，意外保險一般保費較低，可以補足住院計劃不包的門診及跌打、物理治療。</small></span></label>
+  </section>
+
+  <section class="group">
+    <div class="ghead"><span class="n">04</span><h2>檢視現有保障</h2></div>
+    <label class="item"><input type="checkbox" id="c11"><span><b>知道公司醫療保險有否包括子女</b><small>即使有，轉工或離職後保障就會終止，而且通常設有每年賠償上限。</small></span></label>
+    <label class="item"><input type="checkbox" id="c12"><span><b>父母自己有足夠的人壽及危疾保障</b><small>孩子最大的保障是父母。萬一父母出事，生活費和教育費由誰承擔？</small></span></label>
+    <label class="item"><input type="checkbox" id="c13"><span><b>保單文件集中存放，另一半也知道</b><small>包括保單號碼、保險公司及顧問聯絡方法。需要索償時就不用四處找。</small></span></label>
+    <label class="item"><input type="checkbox" id="c14"><span><b>善用自願醫保的扣稅額</b><small>合資格的自願醫保保費可申請薪俸稅扣除。<span class="acct" style="display:block">每名受保人每年上限 HK$8,000，子女的保費也可計算在內，報稅時別漏填。</span></small></span></label>
+  </section>
+
+  <section class="group">
+    <div class="ghead"><span class="n">05</span><h2>投保時機與準備</h2></div>
+    <label class="item"><input type="checkbox" id="c15"><span><b>了解越早投保的好處</b><small>一般而言，年紀越小、健康紀錄越簡單，核保越順利；之後確診的病況，日後投保可能會不受保或須附加條款。</small></span></label>
+    <label class="item"><input type="checkbox" id="c16"><span><b>準備好出生及求診紀錄</b><small>例如出生證明書、出生體重、是否早產、過往求診或入院紀錄，方便如實申報。</small></span></label>
+    <label class="item"><input type="checkbox" id="c17"><span><b>投保時如實申報健康狀況</b><small>漏報可能令日後索償出現爭拗，甚至保單失效。不肯定的話，先問清楚顧問。</small></span></label>
+  </section>
+
+  <button class="reset" id="reset" type="button">清除所有剔選</button>
+
+  <section class="cta" aria-labelledby="c-h">
+    <div class="avatar"><img src="assets/avatar.jpg" alt="Lily Lau" width="76" height="76"></div>
+    <div class="who">會計師媽媽 Lily</div>
+    <h2 id="c-h">有幾項未能確認？</h2>
+    <p>很正常，大部分家長都未曾細看保單條款。把未剔選的項目截圖，在 IG 私訊我，我可以陪你逐項看清楚你現有的保障。</p>
+    <p><a href="https://www.instagram.com/pru_lilylau/" target="_blank" rel="noopener">前往 @pru_lilylau ↗</a></p>
+  </section>
+
+  <p class="legal">本頁內容僅供一般參考，並不構成任何保險、稅務或財務建議。各保險計劃的保障範圍、條款及不保事項各有不同，請以相關保單文件為準。稅務扣除資料以香港稅務局最新公布為準。</p>
+</main>
+
+<script>
+const boxes=[...document.querySelectorAll('.item input')];
+const KEY="cpc";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"[]");boxes.forEach(b=>b.checked=s.includes(b.id))}catch(e){}
+function update(){
+  const n=boxes.filter(b=>b.checked).length;
+  document.getElementById('count').textContent=`已確認 ${n} / ${boxes.length}`;
+  document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+  try{localStorage.setItem(KEY,JSON.stringify(boxes.filter(b=>b.checked).map(b=>b.id)))}catch(e){}
+}
+boxes.forEach(b=>b.addEventListener('change',update));
+document.getElementById('reset').onclick=()=>{boxes.forEach(b=>b.checked=false);update()};
+update();
+</script>
