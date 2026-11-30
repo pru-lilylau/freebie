@@ -1,5 +1,13 @@
-<title>小朋友流程表 Prompt</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小朋友流程表 Prompt｜會計師媽媽 Lily</title>
+<meta name="description" content="填寫資料、一鍵複製的孩子晨間／晚間流程表 AI 生圖 Prompt。">
+<meta property="og:title" content="三分鐘製作孩子專屬的流程表">
+<meta property="og:description" content="免費 AI 生圖 Prompt，填寫名字即可一鍵複製。by @pru_lilylau">
+<meta property="og:image" content="assets/avatar.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: one narrow column like a phone checklist — fill-in card on top, live prompt below, tips, then a single CTA card */
@@ -74,6 +82,8 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 @media (max-width:480px){.fields{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
 <main class="wrap">
   <header>
@@ -207,3 +217,5 @@ $("copyMain").onclick=e=>copy($("prompt").dataset.text,e.currentTarget,$("prompt
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const span=b.parentElement.querySelector("span");const t=b.dataset.copy||span.textContent;copy(t,b,b.dataset.copy?null:span)});
 build();
 </script>
+</body>
+</html>
