@@ -1,0 +1,204 @@
+<title>小朋友流程表 Prompt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one narrow column like a phone checklist — fill-in card on top, live prompt below, tips, then a single CTA card */
+:root{
+  --bg:#FBF5EC; --surface:#FFFFFF; --ink:#3B2F2A; --muted:#7A6A60; --line:#EADFCF;
+  --coral:#E07A62; --coral-soft:#FBE3DA; --mint:#D4EADF; --lav:#E5DFF2; --terra:#A9573A;
+  --code:#FFFDF9;
+  --f-display:"Fredoka","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+  --f-body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#221C19; --surface:#2D2521; --ink:#F3E9DF; --muted:#B9A99C; --line:#43372F;
+  --coral:#F0927A; --coral-soft:#4A2E26; --mint:#2C3F36; --lav:#363047; --terra:#E9A27F; --code:#28211D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#221C19; --surface:#2D2521; --ink:#F3E9DF; --muted:#B9A99C; --line:#43372F;
+  --coral:#F0927A; --coral-soft:#4A2E26; --mint:#2C3F36; --lav:#363047; --terra:#E9A27F; --code:#28211D; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+.by{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.by b{color:var(--terra)}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--coral)}
+h2{font-size:20px;font-weight:900;margin:0 0 12px;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps span{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.steps b{color:var(--coral);font-family:var(--f-display);margin-right:4px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted);min-width:0}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.promptbox{position:relative;background:var(--code);border:1.5px dashed var(--coral);border-radius:16px;padding:18px 18px 72px}
+.promptbox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--f-body);font-size:14px;line-height:1.75;min-width:0}
+.promptbox mark{background:var(--coral-soft);color:var(--terra);font-weight:700;border-radius:4px;padding:0 3px}
+.copybar{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:var(--coral);color:#fff;display:inline-flex;align-items:center;gap:6px}
+.btn.big{flex:1;justify-content:center;font-size:16px}
+.btn.sm{padding:6px 12px;font-size:13px;background:var(--ink);color:var(--bg);flex:0 0 auto}
+.btn.done{background:#3E8E6A;color:#fff}
+
+.tips{display:flex;flex-direction:column;gap:14px}
+.tip{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.tip .n{width:32px;height:32px;border-radius:50%;background:var(--terra);color:#fff;font-family:var(--f-display);font-weight:600;display:flex;align-items:center;justify-content:center}
+.tip > div{min-width:0}
+.tip b{display:block}
+.tip p{color:var(--muted);font-size:14.5px}
+.say{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;margin-top:8px;font-size:14px}
+.say span{min-width:0}
+
+.cta{background:var(--mint);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.cta .who{font-size:13px;font-weight:700;color:var(--terra);letter-spacing:.04em}
+.cta h2{margin:0;font-size:21px}
+.cta ul{margin:0;padding-left:20px;font-size:15px}
+.cta .kw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta .key{font-family:var(--f-display);font-weight:600;font-size:22px;background:var(--surface);border-radius:10px;padding:4px 14px}
+.cta a.ig{color:var(--ink);font-weight:700}
+.legal{font-size:12px;color:var(--muted);text-align:center}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="by">by <b>@pru_lilylau</b> · 會計師媽媽 Lily</div>
+    <h1>3 分鐘整一張<br><em>小朋友專屬流程表</em></h1>
+    <p class="lead">早上起身、夜晚瞓覺前要做咩，貼喺牆上，做完一樣蓋一個印。用免費 ChatGPT 就生成到。</p>
+    <div class="steps"><span><b>1</b>填資料</span><span><b>2</b>撳 Copy</span><span><b>3</b>上載相 + 貼入 ChatGPT</span></div>
+  </header>
+
+  <section class="panel" aria-labelledby="f-h">
+    <h2 id="f-h">填好資料，prompt 會自動更新</h2>
+    <div class="fields">
+      <label for="cn">中文名<input id="cn" placeholder="例：言言" autocomplete="off"></label>
+      <label for="en">英文名<input id="en" placeholder="例：Chester" autocomplete="off"></label>
+      <label for="age">年齡<select id="age"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label for="sex">性別<select id="sex"><option>男孩</option><option>女孩</option></select></label>
+      <label for="uni" class="full">校服（晨間版用）<input id="uni" placeholder="例：淺黃色恤衫、紅色煲呔、格仔吊帶褲、黑皮鞋" autocomplete="off"></label>
+      <label for="pj" class="full">睡衣（晚間版用）<input id="pj" placeholder="例：小熊圖案睡衣、毛公仔拖鞋" autocomplete="off"></label>
+    </div>
+    <p class="hint">資料只會留喺你部機，唔會傳出去。留空嘅位會顯示返 [ ]，copy 之前記得填好。</p>
+  </section>
+
+  <section aria-labelledby="p-h">
+    <h2 id="p-h">你嘅 Prompt</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-am" aria-selected="true">🌞 晨間版</button>
+      <button class="tab" role="tab" id="t-pm" aria-selected="false">🌙 晚間版</button>
+    </div>
+    <div class="promptbox">
+      <pre id="prompt"></pre>
+      <div class="copybar"><button class="btn big" id="copyMain">Copy 成段 Prompt</button></div>
+    </div>
+    <p class="hint">開 ChatGPT 新對話 → 先上載一張小朋友正面、清楚嘅全身相 → 貼上 prompt 一齊 send。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="t-h">
+    <h2 id="t-h">出完圖唔滿意？用呢幾句改</h2>
+    <div class="tips">
+      <div class="tip"><div class="n">1</div><div><b>有字錯咗</b><p>唔好成張重新生成，免費版每日張數有限。用圖上面嘅「選取」工具圈住錯字嗰格，再貼：</p>
+        <div class="say"><span>只修改圈住的位置，改成「XXX」，其他地方完全不變</span><button class="btn sm" data-copy>Copy</button></div></div></div>
+      <div class="tip"><div class="n">2</div><div><b>個樣唔似</b><p>換張更清楚嘅正面相，或者補一句：</p>
+        <div class="say"><span>臉部要更貼近參考相片，保持小朋友的樣子和比例</span><button class="btn sm" data-copy>Copy</button></div></div></div>
+      <div class="tip"><div class="n">3</div><div><b>圓圈入面畫咗嘢</b>
+        <div class="say"><span>右邊4個圓圈內部必須完全空白，其他不變</span><button class="btn sm" data-copy>Copy</button></div></div></div>
+      <div class="tip"><div class="n">4</div><div><b>想要 9:16 做手機桌面</b><p>ChatGPT 最高出到 2:3 直度。放入 Canva 用「Magic Expand」擴闊上下就得。</p></div></div>
+      <div class="tip"><div class="n">5</div><div><b>印出嚟用</b><p>A4 印、過膠，配個小印仔或者貼紙，做完一樣蓋一個。</p></div></div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="c-h">
+    <div class="who">會計師媽媽 Lily 嘅小提醒</div>
+    <h2 id="c-h">流程表幫小朋友養成習慣，保障都係早啲排好最安心</h2>
+    <p>我自己都係 3 歲仔嘅媽媽，好明白做父母想將小朋友嘅嘢一早諗定。我整理咗一份「小朋友保障 Checklist」，3 分鐘睇完：</p>
+    <ul>
+      <li>小朋友醫療同危疾保障，最常漏咗邊幾樣</li>
+      <li>幾時開始考慮比較好、要準備咩資料</li>
+      <li>已經有公司或者學校保險，仲夠唔夠</li>
+    </ul>
+    <div class="kw"><span>IG DM 我</span><span class="key">保障</span><button class="btn sm" data-copy="保障">Copy 關鍵字</button></div>
+    <p>就會收到 Checklist，唔會 hard sell 😊　<a class="ig" href="https://www.instagram.com/pru_lilylau/" target="_blank" rel="noopener">去 @pru_lilylau ↗</a></p>
+  </section>
+
+  <p class="legal">整好咗流程表？歡迎 tag @pru_lilylau 俾我睇下 🙌<br>本頁內容只供分享參考，不構成任何保險或財務建議。</p>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const F=["cn","en","age","sex","uni","pj"];
+try{const s=JSON.parse(localStorage.getItem("rc")||"{}");F.forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
+let mode="am";
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function v(k,ph){const x=$(k).value.trim();return x?{t:x,h:esc(x)}:{t:"["+ph+"]",h:"<mark>["+ph+"]</mark>"}}
+function build(){
+  const cn=v("cn","中文名"),en=v("en","英文名"),age=v("age","年齡"),sex=v("sex","男孩/女孩");
+  const am=mode==="am";
+  const wear=am?v("uni","校服，例：淺黃色恤衫、紅色煲呔、格仔吊帶褲、黑皮鞋"):v("pj","睡衣，例：小熊圖案睡衣、毛公仔拖鞋");
+  const P=k=>[cn,en,age,sex,wear].map(o=>o[k]);
+  const T=(k)=>{const [c,e,a,s,w]=P(k);
+  const body=am?
+`- 服裝：${w}
+- 動作：背著書包，站在家門口，望向鏡頭揮手，準備出門上學，表情自然開心`:
+`- 服裝：${w}，手攬住安撫公仔
+- 動作：站在睡房門口，望向鏡頭揮手，準備睡覺，表情自然放鬆`;
+  const head=am?`頂部標題（木牌設計）：\n  大字「${c}嘅晨間流程」\n  細字「${e}'s Morning Routine」`
+               :`頂部標題（雲朵設計，旁邊有月亮）：\n  大字「${c}嘅晚間流程」\n  細字「${e}'s Evening Routine」`;
+  const steps=am?
+`  1.「去 wee wee」「Go pee」＋馬桶
+  2.「換校服」「Get dressed」＋校服
+  3.「食早餐」「Have breakfast」＋早餐碗
+  4.「刷牙」「Brush teeth」＋牙刷`:
+`  1.「沖涼」「Take bath」＋浴缸
+  2.「食晚餐」「Have dinner」＋餐盤
+  3.「刷牙」「Brush teeth」＋牙刷
+  4.「去 wee wee」「Go pee」＋馬桶`;
+  const foot=am?`「You can do it, ${e}!」，旁邊畫細細的校巴和星星`:`「Good night, ${e}!」，旁邊畫細細的星星和月亮`;
+  return `請參考我上傳的相片，畫一張小朋友的「每日流程表」海報。
+
+【主角】
+- ${c}（${e}），${a} 歲${s}
+- 樣貌必須跟參考相片一致：髮型、臉型、眼睛、膚色，保持小朋友比例
+${body}
+
+【畫風】
+日系手繪繪本插畫，鉛筆線稿配水彩，粉彩與墨色混合，隨性線條，潑墨筆觸，紙張紋理，暖色調，漫畫草稿質感，服裝細節精緻，高細節
+
+【版面】直向 2:3，分左中右三欄
+- ${head}
+- 左欄：4 張步驟卡，由上至下平均排列，每張有編號、中文、英文、一個小圖示：
+${steps}
+- 中間：主角全身插畫
+- 右欄：4 個金色手繪圓圈，與左邊 4 個步驟逐一水平對齊，圓圈內完全留空（用來蓋印）
+- 底部：${foot}
+
+【文字規則】
+- 只可以出現上面「」入面的文字，一字不改，不可加字
+- 中文用繁體，字體圓潤清晰
+- 不要水印、logo 或其他文字`};
+  $("prompt").innerHTML=T("h");$("prompt").dataset.text=T("t");
+}
+F.forEach(k=>$(k).addEventListener("input",()=>{build();try{const s={};F.forEach(x=>s[x]=$(x).value);localStorage.setItem("rc",JSON.stringify(s))}catch(e){}}));
+function setTab(m){mode=m;$("t-am").setAttribute("aria-selected",m==="am");$("t-pm").setAttribute("aria-selected",m==="pm");build()}
+$("t-am").onclick=()=>setTab("am");$("t-pm").onclick=()=>setTab("pm");
+function flash(b,ok){const o=b.dataset.label||(b.dataset.label=b.textContent);b.textContent=ok?"已 Copy ✓":"請長按選取";b.classList.toggle("done",ok);setTimeout(()=>{b.textContent=o;b.classList.remove("done")},1800)}
+function selectEl(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function copy(text,btn,el){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>flash(btn,true),()=>{if(el)selectEl(el);flash(btn,false)})}
+  else{if(el)selectEl(el);flash(btn,false)}
+}
+$("copyMain").onclick=e=>copy($("prompt").dataset.text,e.currentTarget,$("prompt"));
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const span=b.parentElement.querySelector("span");const t=b.dataset.copy||span.textContent;copy(t,b,b.dataset.copy?null:span)});
+build();
+</script>
