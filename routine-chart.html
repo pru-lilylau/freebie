@@ -55,6 +55,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .step .del{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;width:32px;height:36px;cursor:pointer;font-size:16px;line-height:1}
 .step .del:disabled{opacity:.35;cursor:not-allowed}
 .stepact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chiphead{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip small{color:var(--muted);font-size:11.5px;margin-left:4px}
+.chip:disabled{border-color:var(--line);background:var(--bg);color:var(--muted);cursor:default;opacity:.6}
 .btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 14px;font-size:14px}
 @media (max-width:480px){.step{grid-template-columns:28px 1fr 32px;grid-template-areas:"no zh del" "no en del"}.step .no{grid-area:no;align-self:start}.step .zh{grid-area:zh}.step .en{grid-area:en}.step .del{grid-area:del;align-self:start}}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
@@ -125,8 +130,10 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
     </div>
     <div class="stepbox" aria-labelledby="s-h">
       <h3 id="s-h">流程步驟</h3>
-      <p class="sub">已預設常用步驟，可自由修改或增減步驟（2 至 6 項）。輸入中文後，常用步驟會自動填上英文，圖示由 AI 自動配合。晨間版與晚間版分開儲存。</p>
+      <p class="sub">已預設常用步驟，可直接點選下方的常用步驟加入，或自行修改、刪除（2 至 6 項）。自行輸入中文時，常用步驟會自動配上英文；圖示由 AI 自動配合。晨間版與晚間版分開儲存。</p>
       <ol class="steplist" id="steplist"></ol>
+      <p class="chiphead">常用步驟，點選即可加入（會加到最後）</p>
+      <div class="chips" id="chips"></div>
       <div class="stepact">
         <button class="btn ghost" type="button" id="addStep">＋ 新增步驟</button>
         <button class="btn ghost" type="button" id="resetSteps">還原預設步驟</button>
@@ -198,6 +205,25 @@ const DICT=[
  ["做功課","Do homework"],["溫習","Study time"],["讀書","Study time"],["睇書","Read a book"],["講故事","Story time"],["故事","Story time"],["練琴","Piano practice"],["運動","Exercise"],["玩","Play time"],
  ["攬攬","Hug time"],["講晚安","Say good night"],["晚安","Say good night"],["熄燈","Lights off"],["瞓覺","Go to bed"],["睡覺","Go to bed"],["上床","Go to bed"]
 ];
+const CHIPS={
+ am:[["起身","Wake up"],["去 wee wee","Go pee"],["洗面","Wash face"],["刷牙","Brush teeth"],["換校服","Get dressed"],["食早餐","Have breakfast"],["飲奶","Drink milk"],["梳頭","Brush hair"],["執床","Make the bed"],["執書包","Pack school bag"],["著鞋","Put on shoes"],["搭校巴","Catch the school bus"]],
+ pm:[["執玩具","Tidy up toys"],["沖涼","Take bath"],["食晚餐","Have dinner"],["換睡衣","Put on pajamas"],["刷牙","Brush teeth"],["去 wee wee","Go pee"],["飲奶","Drink milk"],["講故事","Story time"],["執書包","Pack school bag"],["講晚安","Say good night"],["熄燈","Lights off"],["瞓覺","Go to bed"]]
+};
+function renderChips(){
+  const box=$("chips");box.innerHTML="";const arr=STEPS[mode];
+  CHIPS[mode].forEach(([zh,en])=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";
+    b.innerHTML=`${zh}<small>${en}</small>`;
+    const used=arr.some(r=>(r[0]||"").trim()===zh);
+    b.disabled=used||arr.length>=6;
+    b.setAttribute("aria-label",`加入步驟：${zh}`);
+    b.onclick=()=>{if(arr.length<6&&!used){
+      const blank=arr.findIndex(r=>!(r[0]||"").trim());
+      if(blank>=0)arr[blank]=[zh,en];else arr.push([zh,en]);
+      saveSteps();renderSteps();build()}};
+    box.appendChild(b);
+  });
+}
 function autoEN(zh){zh=(zh||"").trim();if(!zh)return "";for(const [k,v] of DICT){if(zh===k)return v}for(const [k,v] of DICT){if(zh.includes(k))return v}return ""}
 function renderSteps(){
   const list=$("steplist");list.innerHTML="";
@@ -212,11 +238,13 @@ function renderSteps(){
       arr[i][j]=inp.value;
       if(j===1)arr[i][3]=inp.value.trim()!=="";
       if(j===0&&!arr[i][3]){arr[i][1]=autoEN(inp.value);ins[1].value=arr[i][1]}
+      if(j===0)renderChips();
       saveSteps();build()})});
     li.querySelector(".del").onclick=()=>{if(arr.length>2){arr.splice(i,1);saveSteps();renderSteps();build()}};
     list.appendChild(li);
   });
   $("addStep").disabled=arr.length>=6;
+  renderChips();
 }
 function build(){
   const cn=v("cn","中文名"),en=v("en","英文名"),age=v("age","年齡"),sex=v("sex","男孩/女孩");
