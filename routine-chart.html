@@ -125,7 +125,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
     </div>
     <div class="stepbox" aria-labelledby="s-h">
       <h3 id="s-h">流程步驟</h3>
-      <p class="sub">已預設常用步驟，可自由修改文字、圖示，或增減步驟（2 至 6 項）。晨間版與晚間版分開儲存。</p>
+      <p class="sub">已預設常用步驟，可自由修改文字、圖示，或增減步驟（2 至 6 項）。輸入中文後，常用步驟會自動填上英文；你亦可以自己改。晨間版與晚間版分開儲存。</p>
       <ol class="steplist" id="steplist"></ol>
       <div class="stepact">
         <button class="btn ghost" type="button" id="addStep">＋ 新增步驟</button>
@@ -184,7 +184,21 @@ const DEF={
 let STEPS={am:DEF.am.map(r=>r.slice()),pm:DEF.pm.map(r=>r.slice())};
 try{const st=JSON.parse(localStorage.getItem("rc_steps")||"null");if(st&&st.am&&st.pm)STEPS=st}catch(e){}
 function saveSteps(){try{localStorage.setItem("rc_steps",JSON.stringify(STEPS))}catch(e){}}
-const PH=["中文，例：執玩具","English, e.g. Tidy up","圖示，例：玩具箱"];
+const PH=["中文，例：執玩具","英文（自動翻譯）","圖示，例：玩具箱"];
+const DICT=[
+ ["wee wee","Go pee"],["屙尿","Go pee"],["去廁所","Go to the toilet"],["屙屎","Poo time"],["起身","Wake up"],["起床","Wake up"],
+ ["刷牙","Brush teeth"],["洗面","Wash face"],["洗臉","Wash face"],["洗手","Wash hands"],["梳頭","Brush hair"],
+ ["換校服","Get dressed"],["換衫","Get dressed"],["著衫","Get dressed"],["穿衣","Get dressed"],["換睡衣","Put on pajamas"],
+ ["食早餐","Have breakfast"],["吃早餐","Have breakfast"],["食午餐","Have lunch"],["食晏","Have lunch"],["食晚餐","Have dinner"],["食晚飯","Have dinner"],["食飯","Have a meal"],["吃飯","Have a meal"],["食生果","Eat fruit"],
+ ["飲奶","Drink milk"],["飲水","Drink water"],["食藥","Take medicine"],["食維他命","Take vitamins"],
+ ["沖涼","Take bath"],["洗澡","Take bath"],["抹身","Wipe down"],["剪指甲","Trim nails"],["塗防曬","Put on sunscreen"],["戴口罩","Wear a mask"],
+ ["執玩具","Tidy up toys"],["收玩具","Tidy up toys"],["執書包","Pack school bag"],["孭書包","Put on school bag"],["執床","Make the bed"],["疊被","Make the bed"],["收拾","Tidy up"],
+ ["著鞋","Put on shoes"],["穿鞋","Put on shoes"],["放好鞋","Put shoes away"],["除鞋","Take off shoes"],
+ ["出門口","Leave home"],["出門","Leave home"],["搭校巴","Catch the school bus"],["返學","Go to school"],["上學","Go to school"],
+ ["做功課","Do homework"],["溫習","Study time"],["讀書","Study time"],["睇書","Read a book"],["講故事","Story time"],["故事","Story time"],["練琴","Piano practice"],["運動","Exercise"],["玩","Play time"],
+ ["攬攬","Hug time"],["講晚安","Say good night"],["晚安","Say good night"],["熄燈","Lights off"],["瞓覺","Go to bed"],["睡覺","Go to bed"],["上床","Go to bed"]
+];
+function autoEN(zh){zh=(zh||"").trim();if(!zh)return "";for(const [k,v] of DICT){if(zh===k)return v}for(const [k,v] of DICT){if(zh.includes(k))return v}return ""}
 function renderSteps(){
   const list=$("steplist");list.innerHTML="";
   const arr=STEPS[mode];
@@ -194,7 +208,11 @@ function renderSteps(){
       ["zh","en","ic"].map((c,j)=>`<input class="${c}" id="st-${mode}-${i}-${c}" aria-label="第${i+1}步 ${["中文","英文","圖示"][j]}" placeholder="${PH[j]}" autocomplete="off">`).join("")+
       `<button class="del" type="button" aria-label="刪除第${i+1}步" ${arr.length<=2?"disabled":""}>✕</button>`;
     const ins=li.querySelectorAll("input");
-    ins.forEach((inp,j)=>{inp.value=row[j]||"";inp.addEventListener("input",()=>{arr[i][j]=inp.value;saveSteps();build()})});
+    ins.forEach((inp,j)=>{inp.value=row[j]||"";inp.addEventListener("input",()=>{
+      arr[i][j]=inp.value;
+      if(j===1)arr[i][3]=inp.value.trim()!=="";
+      if(j===0&&!arr[i][3]){arr[i][1]=autoEN(inp.value);ins[1].value=arr[i][1]}
+      saveSteps();build()})});
     li.querySelector(".del").onclick=()=>{if(arr.length>2){arr.splice(i,1);saveSteps();renderSteps();build()}};
     list.appendChild(li);
   });
@@ -217,9 +235,9 @@ function build(){
   const steps=arr.map((r,i)=>{
     const zh=(r[0]||"").trim(),en=(r[1]||"").trim(),ic=(r[2]||"").trim();
     const ZH=zh?(k==="h"?esc(zh):zh):(k==="h"?"<mark>[中文步驟]</mark>":"[中文步驟]");
-    const EN=en?(k==="h"?esc(en):en):(k==="h"?"<mark>[English step]</mark>":"[English step]");
     const IC=ic?(k==="h"?esc(ic):ic):"相關小圖示";
-    return `  ${i+1}.「${ZH}」「${EN}」＋${IC}`;
+    if(!en){const note="英文由你翻譯成 2 至 3 個字的簡單英文";return `  ${i+1}.「${ZH}」＋${IC}（${k==="h"?"<mark>"+note+"</mark>":note}）`}
+    return `  ${i+1}.「${ZH}」「${k==="h"?esc(en):en}」＋${IC}`;
   }).join("\n");
   const foot=am?`「You can do it, ${e}!」，旁邊畫細細的校巴和星星`:`「Good night, ${e}!」，旁邊畫細細的星星和月亮`;
   return `請參考我上傳的相片，畫一張小朋友的「每日流程表」海報。
@@ -241,7 +259,7 @@ ${steps}
 - 底部：${foot}
 
 【文字規則】
-- 只可以出現上面「」入面的文字，一字不改，不可加字
+- 只可以出現上面「」入面的文字，一字不改，不可加字；標明由你翻譯的步驟，只加上該句簡單英文
 - 中文用繁體，字體圓潤清晰
 - 不要水印、logo 或其他文字`};
   $("prompt").innerHTML=T("h");$("prompt").dataset.text=T("t");
