@@ -49,14 +49,14 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .stepbox h3{font-size:15px;margin:0 0 4px}
 .stepbox .sub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
 .steplist{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
-.step{display:grid;grid-template-columns:28px 1fr 1fr 1fr 32px;gap:8px;align-items:center}
+.step{display:grid;grid-template-columns:28px 1fr 1fr 32px;gap:8px;align-items:center}
 .step .no{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#3A2818;font-family:var(--f-display);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px}
 .step input{font-size:15px;padding:8px 10px;min-width:0}
 .step .del{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;width:32px;height:36px;cursor:pointer;font-size:16px;line-height:1}
 .step .del:disabled{opacity:.35;cursor:not-allowed}
 .stepact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 14px;font-size:14px}
-@media (max-width:480px){.step{grid-template-columns:28px 1fr 32px;grid-template-areas:"no zh del" "no en del" "no ic del"}.step .no{grid-area:no;align-self:start}.step .zh{grid-area:zh}.step .en{grid-area:en}.step .ic{grid-area:ic}.step .del{grid-area:del;align-self:start}}
+@media (max-width:480px){.step{grid-template-columns:28px 1fr 32px;grid-template-areas:"no zh del" "no en del"}.step .no{grid-area:no;align-self:start}.step .zh{grid-area:zh}.step .en{grid-area:en}.step .del{grid-area:del;align-self:start}}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tab{flex:1;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
@@ -125,7 +125,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
     </div>
     <div class="stepbox" aria-labelledby="s-h">
       <h3 id="s-h">流程步驟</h3>
-      <p class="sub">已預設常用步驟，可自由修改文字、圖示，或增減步驟（2 至 6 項）。輸入中文後，常用步驟會自動填上英文；你亦可以自己改。晨間版與晚間版分開儲存。</p>
+      <p class="sub">已預設常用步驟，可自由修改或增減步驟（2 至 6 項）。輸入中文後，常用步驟會自動填上英文，圖示由 AI 自動配合。晨間版與晚間版分開儲存。</p>
       <ol class="steplist" id="steplist"></ol>
       <div class="stepact">
         <button class="btn ghost" type="button" id="addStep">＋ 新增步驟</button>
@@ -184,7 +184,7 @@ const DEF={
 let STEPS={am:DEF.am.map(r=>r.slice()),pm:DEF.pm.map(r=>r.slice())};
 try{const st=JSON.parse(localStorage.getItem("rc_steps")||"null");if(st&&st.am&&st.pm)STEPS=st}catch(e){}
 function saveSteps(){try{localStorage.setItem("rc_steps",JSON.stringify(STEPS))}catch(e){}}
-const PH=["中文，例：執玩具","英文（自動翻譯）","圖示，例：玩具箱"];
+const PH=["中文，例：執玩具","英文（自動翻譯）"];
 const DICT=[
  ["wee wee","Go pee"],["屙尿","Go pee"],["去廁所","Go to the toilet"],["屙屎","Poo time"],["起身","Wake up"],["起床","Wake up"],
  ["刷牙","Brush teeth"],["洗面","Wash face"],["洗臉","Wash face"],["洗手","Wash hands"],["梳頭","Brush hair"],
@@ -205,7 +205,7 @@ function renderSteps(){
   arr.forEach((row,i)=>{
     const li=document.createElement("li");li.className="step";
     li.innerHTML=`<span class="no">${i+1}</span>`+
-      ["zh","en","ic"].map((c,j)=>`<input class="${c}" id="st-${mode}-${i}-${c}" aria-label="第${i+1}步 ${["中文","英文","圖示"][j]}" placeholder="${PH[j]}" autocomplete="off">`).join("")+
+      ["zh","en"].map((c,j)=>`<input class="${c}" id="st-${mode}-${i}-${c}" aria-label="第${i+1}步 ${["中文","英文"][j]}" placeholder="${PH[j]}" autocomplete="off">`).join("")+
       `<button class="del" type="button" aria-label="刪除第${i+1}步" ${arr.length<=2?"disabled":""}>✕</button>`;
     const ins=li.querySelectorAll("input");
     ins.forEach((inp,j)=>{inp.value=row[j]||"";inp.addEventListener("input",()=>{
@@ -233,11 +233,10 @@ function build(){
                :`頂部標題（雲朵設計，旁邊有月亮）：\n  大字「${c}嘅晚間流程」\n  細字「${e}'s Evening Routine」`;
   const arr=STEPS[mode];const n=arr.length;
   const steps=arr.map((r,i)=>{
-    const zh=(r[0]||"").trim(),en=(r[1]||"").trim(),ic=(r[2]||"").trim();
+    const zh=(r[0]||"").trim(),en=(r[1]||"").trim();
     const ZH=zh?(k==="h"?esc(zh):zh):(k==="h"?"<mark>[中文步驟]</mark>":"[中文步驟]");
-    const IC=ic?(k==="h"?esc(ic):ic):"相關小圖示";
-    if(!en){const note="英文由你翻譯成 2 至 3 個字的簡單英文";return `  ${i+1}.「${ZH}」＋${IC}（${k==="h"?"<mark>"+note+"</mark>":note}）`}
-    return `  ${i+1}.「${ZH}」「${k==="h"?esc(en):en}」＋${IC}`;
+    if(!en){const note="英文由你翻譯成 2 至 3 個字的簡單英文";return `  ${i+1}.「${ZH}」（${k==="h"?"<mark>"+note+"</mark>":note}）`}
+    return `  ${i+1}.「${ZH}」「${k==="h"?esc(en):en}」`;
   }).join("\n");
   const foot=am?`「You can do it, ${e}!」，旁邊畫細細的校巴和星星`:`「Good night, ${e}!」，旁邊畫細細的星星和月亮`;
   return `請參考我上傳的相片，畫一張小朋友的「每日流程表」海報。
@@ -252,7 +251,7 @@ ${body}
 
 【版面】直向 2:3，分左中右三欄
 - ${head}
-- 左欄：${n} 張步驟卡，由上至下平均排列，每張有編號、中文、英文、一個小圖示：
+- 左欄：${n} 張步驟卡，由上至下平均排列，每張有編號、中文、英文，再由你配一個符合該步驟內容的可愛小圖示：
 ${steps}
 - 中間：主角全身插畫
 - 右欄：${n} 個金色手繪圓圈，與左邊 ${n} 個步驟逐一水平對齊，圓圈內完全留空（用來蓋印）
@@ -275,7 +274,7 @@ function copy(text,btn,el){
 }
 $("copyMain").onclick=e=>copy($("prompt").dataset.text,e.currentTarget,$("prompt"));
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const span=b.parentElement.querySelector("span");const t=b.dataset.copy||span.textContent;copy(t,b,b.dataset.copy?null:span)});
-$("addStep").onclick=()=>{const a=STEPS[mode];if(a.length<6){a.push(["","",""]);saveSteps();renderSteps();build();const ins=$("steplist").querySelectorAll("li:last-child input");if(ins[0])ins[0].focus()}};
+$("addStep").onclick=()=>{const a=STEPS[mode];if(a.length<6){a.push(["",""]);saveSteps();renderSteps();build();const ins=$("steplist").querySelectorAll("li:last-child input");if(ins[0])ins[0].focus()}};
 $("resetSteps").onclick=()=>{STEPS[mode]=DEF[mode].map(r=>r.slice());saveSteps();renderSteps();build()};
 renderSteps();build();
 </script>
