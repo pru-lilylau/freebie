@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小朋友流程表 Prompt｜會計師媽媽 Lily</title>
 <meta name="description" content="填寫資料、一鍵複製的孩子晨間／晚間流程表 AI 生圖 Prompt。">
@@ -12,18 +13,13 @@
 <style>
 /* Layout: one narrow column like a phone checklist — fill-in card on top, live prompt below, tips, then a single CTA card */
 :root{
+  color-scheme:light;
   --bg:#F8F1E4; --surface:#FFFCF6; --ink:#4A3426; --muted:#86705F; --line:#E7DAC3;
   --gold:#C9A24A; --gold-deep:#9A7526; --gold-soft:#F3E6C6; --brown:#4A3426; --on-brown:#FBF4E6;
   --code:#FFFDF8; --cta-bg:#4A3426; --cta-fg:#FBF4E6; --cta-muted:#E3D3BC;
   --f-display:"Fredoka","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   --f-body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
-  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22; --brown:#F5EADA; --on-brown:#2A1E17; --code:#30231B; --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
-  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22; --brown:#F5EADA; --on-brown:#2A1E17; --code:#30231B; --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
 .wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
@@ -49,6 +45,18 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hint{font-size:12.5px;color:var(--muted);margin-top:10px}
 
+.stepbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.stepbox h3{font-size:15px;margin:0 0 4px}
+.stepbox .sub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.steplist{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.step{display:grid;grid-template-columns:28px 1fr 1fr 1fr 32px;gap:8px;align-items:center}
+.step .no{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#3A2818;font-family:var(--f-display);font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px}
+.step input{font-size:15px;padding:8px 10px;min-width:0}
+.step .del{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;width:32px;height:36px;cursor:pointer;font-size:16px;line-height:1}
+.step .del:disabled{opacity:.35;cursor:not-allowed}
+.stepact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 14px;font-size:14px}
+@media (max-width:480px){.step{grid-template-columns:28px 1fr 32px;grid-template-areas:"no zh del" "no en del" "no ic del"}.step .no{grid-area:no;align-self:start}.step .zh{grid-area:zh}.step .en{grid-area:en}.step .ic{grid-area:ic}.step .del{grid-area:del;align-self:start}}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tab{flex:1;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
@@ -115,6 +123,15 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
       <button class="tab" role="tab" id="t-am" aria-selected="true">🌞 晨間版</button>
       <button class="tab" role="tab" id="t-pm" aria-selected="false">🌙 晚間版</button>
     </div>
+    <div class="stepbox" aria-labelledby="s-h">
+      <h3 id="s-h">流程步驟</h3>
+      <p class="sub">已預設常用步驟，可自由修改文字、圖示，或增減步驟（2 至 6 項）。晨間版與晚間版分開儲存。</p>
+      <ol class="steplist" id="steplist"></ol>
+      <div class="stepact">
+        <button class="btn ghost" type="button" id="addStep">＋ 新增步驟</button>
+        <button class="btn ghost" type="button" id="resetSteps">還原預設步驟</button>
+      </div>
+    </div>
     <div class="promptbox">
       <pre id="prompt"></pre>
       <div class="copybar"><button class="btn big" id="copyMain">複製整段 Prompt</button></div>
@@ -160,6 +177,29 @@ try{const s=JSON.parse(localStorage.getItem("rc")||"{}");F.forEach(k=>{if(s[k])$
 let mode="am";
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function v(k,ph){const x=$(k).value.trim();return x?{t:x,h:esc(x)}:{t:"["+ph+"]",h:"<mark>["+ph+"]</mark>"}}
+const DEF={
+  am:[["去 wee wee","Go pee","馬桶"],["換校服","Get dressed","校服"],["食早餐","Have breakfast","早餐碗"],["刷牙","Brush teeth","牙刷"]],
+  pm:[["沖涼","Take bath","浴缸"],["食晚餐","Have dinner","餐盤"],["刷牙","Brush teeth","牙刷"],["去 wee wee","Go pee","馬桶"]]
+};
+let STEPS={am:DEF.am.map(r=>r.slice()),pm:DEF.pm.map(r=>r.slice())};
+try{const st=JSON.parse(localStorage.getItem("rc_steps")||"null");if(st&&st.am&&st.pm)STEPS=st}catch(e){}
+function saveSteps(){try{localStorage.setItem("rc_steps",JSON.stringify(STEPS))}catch(e){}}
+const PH=["中文，例：執玩具","English, e.g. Tidy up","圖示，例：玩具箱"];
+function renderSteps(){
+  const list=$("steplist");list.innerHTML="";
+  const arr=STEPS[mode];
+  arr.forEach((row,i)=>{
+    const li=document.createElement("li");li.className="step";
+    li.innerHTML=`<span class="no">${i+1}</span>`+
+      ["zh","en","ic"].map((c,j)=>`<input class="${c}" id="st-${mode}-${i}-${c}" aria-label="第${i+1}步 ${["中文","英文","圖示"][j]}" placeholder="${PH[j]}" autocomplete="off">`).join("")+
+      `<button class="del" type="button" aria-label="刪除第${i+1}步" ${arr.length<=2?"disabled":""}>✕</button>`;
+    const ins=li.querySelectorAll("input");
+    ins.forEach((inp,j)=>{inp.value=row[j]||"";inp.addEventListener("input",()=>{arr[i][j]=inp.value;saveSteps();build()})});
+    li.querySelector(".del").onclick=()=>{if(arr.length>2){arr.splice(i,1);saveSteps();renderSteps();build()}};
+    list.appendChild(li);
+  });
+  $("addStep").disabled=arr.length>=6;
+}
 function build(){
   const cn=v("cn","中文名"),en=v("en","英文名"),age=v("age","年齡"),sex=v("sex","男孩/女孩");
   const am=mode==="am";
@@ -173,15 +213,14 @@ function build(){
 - 動作：站在睡房門口，望向鏡頭揮手，準備睡覺，表情自然放鬆`;
   const head=am?`頂部標題（木牌設計）：\n  大字「${c}嘅晨間流程」\n  細字「${e}'s Morning Routine」`
                :`頂部標題（雲朵設計，旁邊有月亮）：\n  大字「${c}嘅晚間流程」\n  細字「${e}'s Evening Routine」`;
-  const steps=am?
-`  1.「去 wee wee」「Go pee」＋馬桶
-  2.「換校服」「Get dressed」＋校服
-  3.「食早餐」「Have breakfast」＋早餐碗
-  4.「刷牙」「Brush teeth」＋牙刷`:
-`  1.「沖涼」「Take bath」＋浴缸
-  2.「食晚餐」「Have dinner」＋餐盤
-  3.「刷牙」「Brush teeth」＋牙刷
-  4.「去 wee wee」「Go pee」＋馬桶`;
+  const arr=STEPS[mode];const n=arr.length;
+  const steps=arr.map((r,i)=>{
+    const zh=(r[0]||"").trim(),en=(r[1]||"").trim(),ic=(r[2]||"").trim();
+    const ZH=zh?(k==="h"?esc(zh):zh):(k==="h"?"<mark>[中文步驟]</mark>":"[中文步驟]");
+    const EN=en?(k==="h"?esc(en):en):(k==="h"?"<mark>[English step]</mark>":"[English step]");
+    const IC=ic?(k==="h"?esc(ic):ic):"相關小圖示";
+    return `  ${i+1}.「${ZH}」「${EN}」＋${IC}`;
+  }).join("\n");
   const foot=am?`「You can do it, ${e}!」，旁邊畫細細的校巴和星星`:`「Good night, ${e}!」，旁邊畫細細的星星和月亮`;
   return `請參考我上傳的相片，畫一張小朋友的「每日流程表」海報。
 
@@ -195,10 +234,10 @@ ${body}
 
 【版面】直向 2:3，分左中右三欄
 - ${head}
-- 左欄：4 張步驟卡，由上至下平均排列，每張有編號、中文、英文、一個小圖示：
+- 左欄：${n} 張步驟卡，由上至下平均排列，每張有編號、中文、英文、一個小圖示：
 ${steps}
 - 中間：主角全身插畫
-- 右欄：4 個金色手繪圓圈，與左邊 4 個步驟逐一水平對齊，圓圈內完全留空（用來蓋印）
+- 右欄：${n} 個金色手繪圓圈，與左邊 ${n} 個步驟逐一水平對齊，圓圈內完全留空（用來蓋印）
 - 底部：${foot}
 
 【文字規則】
@@ -208,7 +247,7 @@ ${steps}
   $("prompt").innerHTML=T("h");$("prompt").dataset.text=T("t");
 }
 F.forEach(k=>$(k).addEventListener("input",()=>{build();try{const s={};F.forEach(x=>s[x]=$(x).value);localStorage.setItem("rc",JSON.stringify(s))}catch(e){}}));
-function setTab(m){mode=m;$("t-am").setAttribute("aria-selected",m==="am");$("t-pm").setAttribute("aria-selected",m==="pm");build()}
+function setTab(m){mode=m;$("t-am").setAttribute("aria-selected",m==="am");$("t-pm").setAttribute("aria-selected",m==="pm");renderSteps();build()}
 $("t-am").onclick=()=>setTab("am");$("t-pm").onclick=()=>setTab("pm");
 function flash(b,ok){const o=b.dataset.label||(b.dataset.label=b.textContent);b.textContent=ok?"已複製 ✓":"請長按選取";b.classList.toggle("done",ok);setTimeout(()=>{b.textContent=o;b.classList.remove("done")},1800)}
 function selectEl(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
@@ -218,7 +257,9 @@ function copy(text,btn,el){
 }
 $("copyMain").onclick=e=>copy($("prompt").dataset.text,e.currentTarget,$("prompt"));
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const span=b.parentElement.querySelector("span");const t=b.dataset.copy||span.textContent;copy(t,b,b.dataset.copy?null:span)});
-build();
+$("addStep").onclick=()=>{const a=STEPS[mode];if(a.length<6){a.push(["","",""]);saveSteps();renderSteps();build();const ins=$("steplist").querySelectorAll("li:last-child input");if(ins[0])ins[0].focus()}};
+$("resetSteps").onclick=()=>{STEPS[mode]=DEF[mode].map(r=>r.slice());saveSteps();renderSteps();build()};
+renderSteps();build();
 </script>
 </body>
 </html>

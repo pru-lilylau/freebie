@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>孩子保障 Checklist｜會計師媽媽 Lily</title>
 <meta name="description" content="逐項剔選，三分鐘了解孩子的醫療、危疾、意外保障還欠甚麼。">
@@ -12,20 +13,13 @@
 <style>
 /* Layout: one phone-width column; sticky progress bar, five checklist groups, avatar CTA card at the end */
 :root{
+  color-scheme:light;
   --bg:#F8F1E4; --surface:#FFFCF6; --ink:#4A3426; --muted:#86705F; --line:#E7DAC3;
   --gold:#C9A24A; --gold-deep:#9A7526; --gold-soft:#F3E6C6;
   --cta-bg:#4A3426; --cta-fg:#FBF4E6; --cta-muted:#E3D3BC;
   --f-display:"Fredoka","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
   --f-body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
-  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22;
-  --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#2A1E17; --surface:#35271E; --ink:#F5EADA; --muted:#BFA88F; --line:#4D3A2D;
-  --gold:#D9B45E; --gold-deep:#E6C677; --gold-soft:#4A3A22;
-  --cta-bg:#3D2C21; --cta-fg:#F5EADA; --cta-muted:#CDB89F; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
