@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>孩子多語醫療提示卡｜會計師媽媽 Lily</title>
+<meta name="description" content="選病症、選語言，製作孩子的多語醫療提示卡，旅行或急症時給醫護看。">
+<meta property="og:title" content="孩子多語醫療提示卡">
+<meta property="og:description" content="7 種先天病、7 種外語，填好即可列印。by @pru_lilylau">
+<meta property="og:image" content="assets/avatar.jpg">
+<!-- Fonts load without blocking, so the page still opens where Google Fonts is unreachable -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one phone-width column; set-up panel, the card itself (the only part that prints), then the CTA */
+:root{
+  color-scheme:light;
+  --bg:#F8F1E4; --surface:#FFFCF6; --ink:#4A3426; --muted:#75604F; --line:#E7DAC3;
+  --gold:#C9A24A; --gold-deep:#9A7526; --gold-text:#7F5F1C; --gold-soft:#F3E6C6;
+  --cta-bg:#4A3426; --cta-fg:#FBF4E6; --cta-muted:#E3D3BC;
+  --f-display:"Fredoka","Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;
+  --f-body:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,7vw,38px);line-height:1.25;margin:16px 0 10px}
+h1 em{font-style:normal;color:var(--gold-deep)}
+h2{font-size:19px;font-weight:900;margin:0}
+p{margin:0}
+.lead{color:var(--muted)}
+.me{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;max-width:100%}
+.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);flex:0 0 auto}
+.me span{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.me b{font-size:14px}
+.me small{font-size:12px;color:var(--muted)}
+.reset{align-self:center;font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.cta{background:var(--cta-bg);color:var(--cta-fg);border:1px solid var(--gold);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.cta .avatar{width:76px;height:76px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cta .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cta .who{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.cta h2{color:var(--cta-fg);font-size:20px}
+.cta p{color:var(--cta-muted);font-size:14.5px;max-width:34em}
+.cta a{color:var(--gold);font-weight:700}
+.cta a.wa{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#3A2818;text-decoration:none;font-size:15.5px;padding:12px 26px;border-radius:999px}
+.cta .alt{font-size:13px}
+.legal{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* set-up panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lab{display:block;font-size:15px;font-weight:700;padding:0;margin-bottom:8px}
+legend b,.lab b{font-family:var(--f-display);color:var(--gold-deep);margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;font-size:14.5px;border:1px solid var(--gold);background:var(--surface);border-radius:999px;padding:8px 14px}
+.chips input:checked + span{background:var(--gold);color:#3A2818;font-weight:700}
+.chips input:focus-visible + span{outline:2px solid var(--gold-deep);outline-offset:2px}
+select,textarea,.custom input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{resize:vertical;min-height:62px}
+select:focus,textarea:focus,.custom input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.custom{display:flex;flex-direction:column;gap:10px;background:var(--gold-soft);border-radius:14px;padding:14px}
+.custom label{font-size:13.5px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+[hidden]{display:none!important}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:10px}
+.chk input{width:20px;height:20px;accent-color:var(--gold-deep)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.b-main{flex:1;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--ink);color:var(--cta-fg);box-shadow:inset 0 -3px 0 var(--gold)}
+.hint{font-size:13px;color:var(--muted)}
+
+/* the card */
+.card{background:var(--surface);border:1.5px solid var(--gold);border-radius:20px;overflow:hidden}
+.banner{background:var(--cta-bg);color:var(--cta-fg);padding:16px 18px 14px;border-bottom:4px solid var(--gold)}
+.banner .t1{font-size:24px;font-weight:900;line-height:1.3}
+.banner .t2{font-size:13px;color:var(--cta-muted)}
+.banner ul{list-style:none;margin:10px 0 0;padding:0}
+.banner li{font-size:17px;font-weight:700;color:#EBCB83;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+.banner li span{font-size:14px;font-weight:500;color:var(--cta-fg)}
+.alert{background:var(--gold-soft);padding:12px 18px;border-bottom:1px solid var(--line)}
+.alert .zh{font-weight:700;font-size:15px}
+.alert .fl{font-size:13px;margin-top:4px}
+.sec{padding:12px 18px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.cond{font-size:17px;font-weight:900;background:var(--gold-soft);padding:8px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.cond span{font-size:13px;font-weight:500}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:4px}
+.sh .zh{font-weight:900;font-size:15.5px;color:var(--gold-text)}
+.sh .fl{font-size:12.5px;color:var(--muted);font-weight:500}
+.zh-t{font-size:14.5px}
+.fl-t{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.5}
+.own{font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.grp{font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.it{padding:4px 0;min-width:0}
+.it .nm{font-weight:700;font-size:14.5px;line-height:1.3}
+.it .la{font-size:12.5px;color:var(--gold-text);line-height:1.3}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:11.5px;color:var(--muted);line-height:1.35}
+.f label b{color:var(--ink);font-size:12.5px}
+.f input{font:inherit;font-size:16px;color:var(--ink);border:0;border-bottom:1.5px solid var(--gold);background:transparent;padding:3px 2px;border-radius:0;min-height:32px;width:100%}
+.f input:focus{outline:0;border-bottom-color:var(--ink);background:var(--gold-soft)}
+.warn{background:#FBF4E6;border-left:5px solid var(--gold)}
+.foot{font-size:12px;color:var(--muted)}
+.empty{padding:20px 18px;text-align:center;color:var(--muted);border-bottom:1px solid var(--line)}
+
+@page{size:A4;margin:7mm}
+@media print{
+  body{background:#fff;font-size:9pt;line-height:1.32}
+  .wrap{max-width:none;padding:0;display:block}
+  .wrap > :not(.card),.empty{display:none!important}
+  .card{border:1px solid var(--gold);border-radius:8px;overflow:visible}
+  .banner,.alert,.warn,.cond{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .banner{border-radius:7px 7px 0 0;padding:6px 12px;border-bottom-width:3px}
+  .banner .t1{font-size:15pt}.banner .t2{font-size:8.5pt}.banner ul{margin:2px 0 0}
+  .banner li{font-size:11pt;display:inline-block;margin:0 14px 0 0}.banner li span{font-size:9pt}
+  .alert{padding:4px 12px}.alert .zh{font-size:9.5pt}.alert .fl{font-size:8.5pt;margin-top:1px}
+  .sec{padding:3px 12px;break-inside:avoid}
+  .cond{padding:3px 12px;font-size:11pt;break-after:avoid}.cond span{font-size:9pt}
+  .sh{margin-bottom:1px}.sh .zh{font-size:10pt}.sh .fl{font-size:8.5pt}
+  .zh-t,.own{font-size:9pt}.fl-t{font-size:8pt;margin-top:0;line-height:1.32}.foot{font-size:7.5pt}
+  .fields{grid-template-columns:repeat(3,1fr);gap:3px 12px}.f.full{grid-column:span 1}
+  .f label{font-size:7.5pt}.f label b{font-size:8.5pt}
+  .f input{font-size:10pt;min-height:18px;padding:1px 2px;border-bottom:1px solid #4A3426}
+  .grp{margin:2px 0 0;font-size:8pt}
+  .it{padding:1px 0}.it .nm{font-size:9.5pt}.it .la{font-size:8pt}
+  .grid2{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <a class="me" href="https://www.instagram.com/pru_lilylau/" target="_blank" rel="noopener"><img src="assets/avatar.jpg" alt="Lily Lau" width="40" height="40"><span><b>會計師媽媽 Lily</b><small>持牌會計師 × 保險理財顧問 · @pru_lilylau</small></span></a>
+    <h1>孩子多語<br><em>醫療提示卡</em></h1>
+    <p class="lead">旅行或急症時，語言不通也能讓醫護看得明。選病症、選語言、填資料，三步完成。</p>
+  </header>
+
+  <section class="panel" aria-label="設定">
+    <fieldset>
+      <legend><b>1</b>選擇病症（可選多項）</legend>
+      <div class="chips" id="conds"></div>
+    </fieldset>
+    <div class="custom" id="custom" hidden>
+      <label>病症名稱<input data-k="c_name" maxlength="80" autocomplete="off" placeholder="例：馬凡氏綜合症 Marfan syndrome"></label>
+      <label>避免的藥物／食物<textarea data-k="c_avoid" maxlength="500"></textarea></label>
+      <label>醫護需要注意<textarea data-k="c_care" maxlength="500"></textarea></label>
+      <label>需要立即求醫的徵狀<textarea data-k="c_warn" maxlength="500"></textarea></label>
+      <p class="hint">自行填寫的內容不會自動翻譯，建議請醫生提供英文病名及藥名。</p>
+    </div>
+    <div>
+      <label class="lab" for="lang"><b>2</b>選擇外語</label>
+      <select id="lang"></select>
+      <label class="chk" id="enRow"><input type="checkbox" id="alsoEn">同時加上英文（轉機、急症室通用）</label>
+    </div>
+    <div>
+      <div class="lab"><b>3</b>在下方卡片填寫資料，然後列印</div>
+      <div class="btns">
+        <button class="b-main" id="btnPrint" type="button">列印／存成 PDF</button>
+        <button class="reset" id="btnClear" type="button">清除所有資料</button>
+      </div>
+    </div>
+    <p class="hint">資料只會儲存在你的裝置，不會上傳。如從 IG 開啟後按列印沒有反應，請改用 Safari 或 Chrome 開啟本頁。</p>
+  </section>
+
+  <article class="card" id="card" aria-label="醫療提示卡"></article>
+
+  <section class="cta" aria-labelledby="c-h">
+    <div class="avatar"><img src="assets/avatar.jpg" alt="Lily Lau" width="76" height="76"></div>
+    <div class="who">會計師媽媽 Lily</div>
+    <h2 id="c-h">孩子有先天病，還可以投保嗎？</h2>
+    <p>其實不一定不行。每個計劃對先天病的條款和核保要求都不同，結果要視乎個別情況。想先了解清楚，可以 WhatsApp 問我。</p>
+    <a class="wa" href="https://wa.me/85260133108?text=Hi%20Lily%EF%BC%8C%E6%88%91%E7%9D%87%E5%AE%8C%E9%86%AB%E7%99%82%E6%8F%90%E7%A4%BA%E5%8D%A1%EF%BC%8C%E6%83%B3%E5%95%8F%E4%B8%8B%E5%AD%A9%E5%AD%90%E4%BF%9D%E9%9A%9C" target="_blank" rel="noopener">WhatsApp 我</a>
+    <p class="alt">或在 IG 私訊 <a href="https://www.instagram.com/pru_lilylau/" target="_blank" rel="noopener">@pru_lilylau ↗</a></p>
+  </section>
+
+  <p class="legal">本卡由公開醫學資料整理，並非醫療建議，清單並不完整，亦未必適用於每位患者。外語為翻譯版本。使用前請先交由主診醫生核對。保險內容僅供一般參考，請以相關保單文件為準。</p>
+</main>
+
+<script>
+/* ================= content: G6PD detail lists and shared labels ================= */
+var FL = {
+ en:{name:"English",code:"en",
+  h:{pt:"Patient details",food:"Foods to avoid",drug:"Medicines to avoid",herb:"Chinese herbal medicines to avoid",chem:"Chemicals to avoid",warn:"Seek medical help at once if you see",conf:"Doctor confirmation"},
+  f:{name:"Name",dob:"Date of birth",wt:"Weight (kg)",bt:"Blood type",pp:"Parent phone",dr:"Doctor",dp:"Doctor phone",ins:"Insurance hotline",alg:"Other allergies"},
+  food:"Fava (broad) beans and products made from them, e.g. broad-bean vermicelli, mixed beans. Please check food labels.",
+  chem:"Mothballs and insect-repellent tablets containing naphthalene. Avoid close contact.",
+  fever:"Certain fever-reducing medicines. Ask the doctor before giving any fever or pain medicine.",
+  herbNote:"Also avoid Chinese patent medicines containing these, e.g. Bo Ying Compound (contains pearl powder). Ask the doctor before any other herbal product.",
+  warnTxt:"Pale skin, tiredness, trouble breathing, fast heartbeat, yellow skin or eyes, dark tea-coloured urine, refusing to eat, unusual sleepiness.",
+  foot:"This list is based on Hong Kong Children's Hospital (Hospital Authority) information (June 2024) and the medical literature. It is not complete. Always tell medical staff before any medication that the patient has G6PD deficiency.",
+  sig:"Signature / stamp",date:"Date",
+  cls:{abx:"antibiotic",mal:"antimalarial",spa:"antispasmodic (urinary pain relief)",hos:"hospital-use drug (medical literature)"},herbName:{}},
+ ja:{name:"日本語",code:"ja",
+  h:{pt:"患者情報",food:"避ける食品",drug:"避ける薬剤",herb:"避ける漢方・生薬",chem:"避ける化学物質",warn:"次の症状があれば直ちに受診",conf:"医師による確認"},
+  f:{name:"氏名",dob:"生年月日",wt:"体重（kg）",bt:"血液型",pp:"保護者の電話",dr:"主治医",dp:"医師の電話",ins:"保険会社の緊急連絡先",alg:"その他のアレルギー"},
+  food:"ソラマメ（そら豆）とその加工品（例：ソラマメ入りの春雨、ミックスビーンズ）。食品表示をご確認ください。",
+  chem:"ナフタレンを含む防虫剤・防虫シート。近距離での接触を避けてください。",
+  fever:"一部の解熱薬。解熱薬・鎮痛薬を使う前に必ず医師に確認してください。",
+  herbNote:"これらを含む漢方の市販薬（例：保嬰丹。真珠末を含む）も避けてください。その他の生薬製品は医師に確認してください。",
+  warnTxt:"顔色が悪い（蒼白）、だるさ、息苦しさ、動悸（脈が速い）、皮膚や白目の黄染（黄疸）、濃い茶色の尿、食べたがらない、強い眠気。",
+  foot:"このリストは香港小児病院（病院管理局）の情報（2024年6月）と医学文献に基づくもので、すべてを網羅していません。薬を使う前に、必ず医療者にG6PD欠損症であることを伝えてください。",
+  sig:"署名・印",date:"日付",
+  cls:{abx:"抗菌薬",mal:"抗マラリア薬",spa:"鎮痙薬（尿路の痛み止め）",hos:"病院で使う薬（医学文献）"},
+  herbName:{cop:"黄連",bov:"牛黄",chi:"蝋梅花",lon:"金銀花",prl:"真珠末"}},
+ ko:{name:"한국어",code:"ko",
+  h:{pt:"환자 정보",food:"피해야 할 음식",drug:"피해야 할 약물",herb:"피해야 할 한약재",chem:"피해야 할 화학물질",warn:"다음 증상이 보이면 즉시 진료",conf:"의사 확인"},
+  f:{name:"이름",dob:"생년월일",wt:"체중(kg)",bt:"혈액형",pp:"보호자 연락처",dr:"담당 의사",dp:"의사 연락처",ins:"보험사 긴급 연락처",alg:"기타 알레르기"},
+  food:"잠두(누에콩)와 그 가공식품(예: 잠두가 들어간 당면, 혼합 콩). 식품 라벨을 확인해 주세요.",
+  chem:"나프탈렌이 들어 있는 좀약·방충제. 가까이 접촉하지 마세요.",
+  fever:"일부 해열제. 해열제·진통제를 쓰기 전에 반드시 의사에게 확인하세요.",
+  herbNote:"이 성분이 들어 있는 한방 시판약(예: 보영단, 진주분 함유)도 피해 주세요. 그 밖의 한약 제품은 의사에게 확인하세요.",
+  warnTxt:"얼굴이 창백함, 피로, 숨쉬기 힘듦, 심장이 빨리 뜀, 피부나 눈 흰자가 노랗게 변함, 진한 갈색(차색) 소변, 먹으려 하지 않음, 심하게 졸림.",
+  foot:"이 목록은 홍콩 어린이병원(병원관리국) 자료(2024년 6월)와 의학 문헌을 바탕으로 하며 모든 약물을 포함하지 않습니다. 약을 쓰기 전에 반드시 의료진에게 G6PD 결핍증임을 알려 주세요.",
+  sig:"서명·도장",date:"날짜",
+  cls:{abx:"항생제",mal:"항말라리아제",spa:"진경제(요로 통증 완화제)",hos:"병원에서 쓰는 약(의학 문헌)"},
+  herbName:{cop:"황련",bov:"우황",chi:"납매화",lon:"금은화",prl:"진주"}},
+ th:{name:"ไทย",code:"th",
+  h:{pt:"ข้อมูลผู้ป่วย",food:"อาหารที่ต้องหลีกเลี่ยง",drug:"ยาที่ต้องหลีกเลี่ยง",herb:"สมุนไพรจีนที่ต้องหลีกเลี่ยง",chem:"สารเคมีที่ต้องหลีกเลี่ยง",warn:"หากพบอาการต่อไปนี้ ให้พบแพทย์ทันที",conf:"แพทย์ยืนยัน"},
+  f:{name:"ชื่อ",dob:"วันเกิด",wt:"น้ำหนัก (กก.)",bt:"กรุ๊ปเลือด",pp:"เบอร์ผู้ปกครอง",dr:"แพทย์ผู้ดูแล",dp:"เบอร์แพทย์",ins:"สายด่วนบริษัทประกัน",alg:"ภูมิแพ้อื่น ๆ"},
+  food:"ถั่วปากอ้าและผลิตภัณฑ์จากถั่วปากอ้า เช่น วุ้นเส้นที่ทำจากถั่วปากอ้า ถั่วรวม กรุณาตรวจฉลากอาหาร",
+  chem:"ลูกเหม็นและแผ่นกันแมลงที่มีแนฟทาลีน หลีกเลี่ยงการสัมผัสใกล้ชิด",
+  fever:"ยาลดไข้บางชนิด โปรดสอบถามแพทย์ก่อนให้ยาลดไข้หรือยาแก้ปวดทุกชนิด",
+  herbNote:"หลีกเลี่ยงยาจีนสำเร็จรูปที่มีส่วนผสมเหล่านี้ด้วย เช่น Bo Ying Compound (มีผงไข่มุก) และสอบถามแพทย์ก่อนใช้ผลิตภัณฑ์สมุนไพรอื่น",
+  warnTxt:"หน้าซีด อ่อนเพลีย หายใจไม่สะดวก หัวใจเต้นเร็ว ผิวหรือตาขาวเหลือง ปัสสาวะสีเข้มคล้ายชา ไม่ยอมกินอาหาร ง่วงซึมผิดปกติ",
+  foot:"รายการนี้อ้างอิงข้อมูลของโรงพยาบาลเด็กฮ่องกง (Hospital Authority) เดือนมิถุนายน 2024 และเอกสารทางการแพทย์ ไม่ครอบคลุมทุกรายการ ก่อนใช้ยาทุกครั้งโปรดแจ้งบุคลากรทางการแพทย์ว่าผู้ป่วยมีภาวะพร่องเอนไซม์ G6PD",
+  sig:"ลายเซ็น / ตราประทับ",date:"วันที่",
+  cls:{abx:"ยาปฏิชีวนะ",mal:"ยาต้านมาลาเรีย",spa:"ยาคลายกล้ามเนื้อเกร็ง (แก้ปวดทางเดินปัสสาวะ)",hos:"ยาที่ใช้ในโรงพยาบาล (จากเอกสารทางการแพทย์)"},herbName:{}},
+ vi:{name:"Tiếng Việt",code:"vi",
+  h:{pt:"Thông tin bệnh nhân",food:"Thực phẩm cần tránh",drug:"Thuốc cần tránh",herb:"Thuốc bắc cần tránh",chem:"Hóa chất cần tránh",warn:"Đưa đi khám ngay nếu có dấu hiệu",conf:"Bác sĩ xác nhận"},
+  f:{name:"Họ tên",dob:"Ngày sinh",wt:"Cân nặng (kg)",bt:"Nhóm máu",pp:"SĐT phụ huynh",dr:"Bác sĩ điều trị",dp:"SĐT bác sĩ",ins:"Đường dây nóng bảo hiểm",alg:"Dị ứng khác"},
+  food:"Đậu tằm và các sản phẩm làm từ đậu tằm, ví dụ miến đậu tằm, đậu hỗn hợp. Vui lòng đọc kỹ nhãn thực phẩm.",
+  chem:"Băng phiến, viên chống côn trùng có naphthalene. Tránh tiếp xúc gần.",
+  fever:"Một số thuốc hạ sốt. Hãy hỏi bác sĩ trước khi cho dùng bất kỳ thuốc hạ sốt hoặc giảm đau nào.",
+  herbNote:"Cũng tránh các thuốc bắc thành phẩm có chứa những vị này, ví dụ Bo Ying Compound (có bột ngọc trai). Hỏi bác sĩ trước khi dùng sản phẩm thảo dược khác.",
+  warnTxt:"Da xanh xao, mệt mỏi, khó thở, tim đập nhanh, vàng da hoặc vàng mắt, nước tiểu sẫm màu như nước trà, bỏ ăn, ngủ li bì bất thường.",
+  foot:"Danh sách này dựa trên thông tin của Bệnh viện Nhi Hồng Kông (Hospital Authority, tháng 6/2024) và tài liệu y khoa, chưa đầy đủ. Trước khi dùng bất kỳ thuốc nào, hãy báo cho nhân viên y tế biết bệnh nhân bị thiếu men G6PD.",
+  sig:"Chữ ký / con dấu",date:"Ngày",
+  cls:{abx:"kháng sinh",mal:"thuốc sốt rét",spa:"thuốc chống co thắt (giảm đau đường tiết niệu)",hos:"thuốc dùng trong bệnh viện (tài liệu y khoa)"},herbName:{}},
+ cn:{name:"简体中文",code:"zh-Hans",
+  h:{pt:"患者资料",food:"避免食物",drug:"避免药物",herb:"避免中药",chem:"避免化学品",warn:"出现以下症状请立即就医",conf:"医生确认"},
+  f:{name:"姓名",dob:"出生日期",wt:"体重（kg）",bt:"血型",pp:"家长电话",dr:"主诊医生",dp:"医生电话",ins:"保险热线",alg:"其他过敏"},
+  food:"蚕豆及其制品（例如含蚕豆成分的粉丝、杂锦豆），请留意食品标签。",
+  chem:"含萘（Naphthalene）的臭丸、防虫片，避免近距离接触。",
+  fever:"部分退烧药。使用任何退烧药或止痛药前请先问医生。",
+  herbNote:"含上述成分的中成药也应避免，例如保婴丹（含珍珠末）。其他中药产品请先问医生。",
+  warnTxt:"面色苍白、疲倦、呼吸不畅、心跳加速、皮肤或眼白发黄、尿液呈深茶色、不肯进食、过度嗜睡。",
+  foot:"清单参考香港儿童医院（医管局）资料（2024年6月）及医学文献，并不完整。任何用药前请告知医护人员患者有G6PD缺乏症。",
+  sig:"签名 / 印章",date:"日期",
+  cls:{abx:"抗生素",mal:"抗疟药",spa:"解痉药（泌尿道止痛）",hos:"医院用药（医学文献）"},herbName:{}}
+};
+var ZH = {
+ h:{pt:"病人資料",food:"避免食物",drug:"避免西藥",herb:"避免中藥",chem:"避免化學品",warn:"出現以下徵狀，請立即求醫",conf:"醫生確認"},
+ f:{name:"姓名",dob:"出生日期",wt:"體重（kg）",bt:"血型",pp:"家長電話",dr:"主診醫生",dp:"醫生電話",ins:"保險緊急熱線",alg:"其他過敏"},
+ food:"蠶豆及其製品（例如含蠶豆成分的粉絲、雜錦豆）。請留意食品標籤。",
+ chem:"含萘（Naphthalene）的臭丸、防蟲片。避免近距離接觸。",
+ fever:"部分退熱藥物。使用任何退熱藥或止痛藥前，須先問醫生。",
+ herbNote:"含上述成分的中成藥亦須避免，例如保嬰丹（含珍珠末）。其他中藥產品請先問醫生。",
+ warnTxt:"面色蒼白、疲倦、呼吸不暢順、心跳加速、皮膚或眼白發黃、尿液呈深茶色、不肯進食、過度渴睡。",
+ foot:"清單參考香港兒童醫院（醫院管理局）資料（2024年6月）及醫學文獻，並不完整。任何用藥前，請告知醫護人員患者有 G6PD 缺乏症。",
+ sig:"簽署 / 蓋章",date:"日期",
+ cls:{abx:"抗生素",mal:"抗瘧疾藥",spa:"鎮痙藥（泌尿道止痛）",hos:"醫院用藥（醫學文獻）"}
+};
+var DRUGS = [
+ {zh:"呋喃妥英",inn:"Nitrofurantoin",c:"abx"},
+ {zh:"萘啶酸",inn:"Nalidixic acid",c:"abx"},
+ {zh:"磺胺甲噁唑",inn:"Sulfamethoxazole",c:"abx"},
+ {zh:"伯氨喹",inn:"Primaquine",c:"mal"},
+ {zh:"非那吡啶",inn:"Phenazopyridine",c:"spa"},
+ {zh:"氨苯碸 *",inn:"Dapsone",c:"hos"},
+ {zh:"亞甲藍 *",inn:"Methylene blue",c:"hos"},
+ {zh:"拉布立酶 *",inn:"Rasburicase",c:"hos"},
+ {zh:"甲苯胺藍 *",inn:"Toluidine blue",c:"hos"}
+];
+var HERBS = [
+ {k:"cop",zh:"黃連",py:"Huang Lian",la:"Rhizoma Coptidis"},
+ {k:"bov",zh:"牛黃",py:"Niu Huang",la:"Calculus Bovis"},
+ {k:"chi",zh:"臘梅花",py:"La Mei Hua",la:"Flos Chimonanthi Praecocis"},
+ {k:"lon",zh:"金銀花",py:"Jin Yin Hua",la:"Flos Lonicerae"},
+ {k:"prl",zh:"珍珠末",py:"Zhen Zhu Mo",la:"Margarita (pearl powder)"}
+];
+var STAR = {zh:"* 醫學文獻列出，多為醫院用藥。",
+ en:"* Listed in the medical literature; mostly hospital-use drugs.",
+ ja:"* 医学文献に記載。多くは病院で使う薬です。",
+ ko:"* 의학 문헌에 수록. 대부분 병원에서 쓰는 약입니다.",
+ th:"* ระบุในเอกสารทางการแพทย์ ส่วนใหญ่เป็นยาที่ใช้ในโรงพยาบาล",
+ vi:"* Nêu trong tài liệu y khoa; phần lớn là thuốc dùng trong bệnh viện.",
+ cn:"* 医学文献列出，多为医院用药。"};
+
+/* ================= content: generic card wording =================
+   t=title, key=main message, avoid/care=section headings, med=field label, conf=doctor check line, foot=disclaimer */
+var G = {
+ zh:{t:"醫療提示卡",key:"患者患有以下病症。用藥、注射、麻醉或手術前，請先與家長或主診醫生確認。",avoid:"避免",care:"醫護請注意",med:"現時用藥",conf:"請主診醫生核對後簽署",foot:"本卡資料並不完整，只供醫護人員參考，不能取代專業判斷。"},
+ en:{t:"Medical alert card",key:"This patient has the condition(s) below. Please check with the parent or treating doctor before any medicine, injection, anaesthesia or surgery.",avoid:"Avoid",care:"Note for medical staff",med:"Current medicines",conf:"For the treating doctor to check and sign",foot:"This card is not complete. It is for reference by medical staff and does not replace professional judgement."},
+ ja:{t:"医療情報カード",key:"この患者には下記の疾患があります。投薬・注射・麻酔・手術の前に、保護者または主治医にご確認ください。",avoid:"避けること",care:"医療スタッフの方へ",med:"服用中の薬",conf:"主治医が内容を確認のうえ署名",foot:"このカードはすべてを網羅するものではありません。医療者の参考用であり、専門的な判断に代わるものではありません。"},
+ ko:{t:"의료 정보 카드",key:"이 환자는 아래 질환이 있습니다. 투약, 주사, 마취, 수술 전에 보호자 또는 담당 의사에게 확인해 주세요.",avoid:"피해야 할 것",care:"의료진 참고 사항",med:"현재 복용 중인 약",conf:"담당 의사가 내용을 확인한 후 서명",foot:"이 카드는 모든 정보를 포함하지 않습니다. 의료진 참고용이며 전문적인 판단을 대신하지 않습니다."},
+ th:{t:"บัตรข้อมูลทางการแพทย์",key:"ผู้ป่วยมีโรคตามที่ระบุด้านล่าง โปรดปรึกษาผู้ปกครองหรือแพทย์ผู้ดูแลก่อนให้ยา ฉีดยา ดมยาสลบ หรือผ่าตัด",avoid:"สิ่งที่ต้องหลีกเลี่ยง",care:"ข้อควรทราบสำหรับบุคลากรทางการแพทย์",med:"ยาที่ใช้อยู่",conf:"ให้แพทย์ผู้ดูแลตรวจสอบและลงนาม",foot:"ข้อมูลในบัตรนี้ไม่ครบถ้วน ใช้เพื่อประกอบการพิจารณาของบุคลากรทางการแพทย์ และไม่สามารถใช้แทนดุลยพินิจทางการแพทย์ได้"},
+ vi:{t:"Thẻ thông tin y tế",key:"Bệnh nhân mắc (các) bệnh dưới đây. Vui lòng hỏi phụ huynh hoặc bác sĩ điều trị trước khi dùng thuốc, tiêm, gây mê hoặc phẫu thuật.",avoid:"Cần tránh",care:"Lưu ý cho nhân viên y tế",med:"Thuốc đang dùng",conf:"Bác sĩ điều trị kiểm tra và ký tên",foot:"Thông tin trên thẻ này chưa đầy đủ, chỉ để nhân viên y tế tham khảo và không thay thế đánh giá chuyên môn."},
+ cn:{t:"医疗提示卡",key:"患者患有以下病症。用药、注射、麻醉或手术前，请先与家长或主诊医生确认。",avoid:"避免",care:"医护请注意",med:"目前用药",conf:"请主诊医生核对后签名",foot:"本卡资料并不完整，仅供医护人员参考，不能取代专业判断。"}
+};
+
+/* ================= content: conditions =================
+   Each language: [name, avoid, note for staff, urgent signs]. G6PD uses the detailed lists above, so only its name is here. */
+var CONDS = {
+ chd:{
+  zh:["先天性心臟病","靜脈輸液管內不可有氣泡。未問過心臟科醫生前，不要自行服用任何藥物，包括傷風感冒藥。","麻醉、手術或牙科治療前，請先聯絡心臟科醫生。部分患者在某些牙科治療前需要預防性抗生素。","嘴唇、舌頭或皮膚突然變藍或變灰、呼吸困難、暈倒、心跳異常急速。"],
+  en:["Congenital heart disease","No air bubbles in intravenous lines. No medicines, including cold and flu medicines, without asking the cardiologist first.","Contact the cardiologist before anaesthesia, surgery or dental treatment. Some patients need preventive antibiotics before certain dental procedures.","Lips, tongue or skin suddenly turning blue or grey, trouble breathing, fainting, abnormally fast heartbeat."],
+  ja:["先天性心疾患","静脈ラインに気泡を入れないでください。風邪薬を含め、循環器の主治医に確認せずに薬を使わないでください。","麻酔・手術・歯科治療の前に、循環器の主治医に連絡してください。一部の歯科処置の前に、予防的抗菌薬が必要な患者もいます。","唇・舌・皮膚が急に青色や灰色になる、呼吸困難、失神、異常に速い脈。"],
+  ko:["선천성 심장병","정맥 수액관에 공기 방울이 들어가지 않게 해 주세요. 감기약을 포함해 심장 전문의에게 확인하지 않은 약은 쓰지 마세요.","마취, 수술, 치과 치료 전에 심장 전문의에게 연락해 주세요. 일부 환자는 특정 치과 시술 전에 예방적 항생제가 필요합니다.","입술, 혀, 피부가 갑자기 파랗거나 회색으로 변함, 호흡 곤란, 실신, 비정상적으로 빠른 심장 박동."],
+  th:["โรคหัวใจพิการแต่กำเนิด","ห้ามมีฟองอากาศในสายน้ำเกลือ ห้ามใช้ยาใด ๆ รวมถึงยาแก้หวัด โดยไม่ได้ปรึกษาแพทย์โรคหัวใจก่อน","โปรดติดต่อแพทย์โรคหัวใจก่อนดมยาสลบ ผ่าตัด หรือทำฟัน ผู้ป่วยบางรายต้องได้รับยาปฏิชีวนะป้องกันก่อนทำหัตถการทางทันตกรรมบางอย่าง","ริมฝีปาก ลิ้น หรือผิวหนังเปลี่ยนเป็นสีเขียวคล้ำหรือสีเทาอย่างกะทันหัน หายใจลำบาก เป็นลม หัวใจเต้นเร็วผิดปกติ"],
+  vi:["Bệnh tim bẩm sinh","Không để bọt khí trong đường truyền tĩnh mạch. Không dùng bất kỳ thuốc nào, kể cả thuốc cảm cúm, khi chưa hỏi bác sĩ tim mạch.","Liên hệ bác sĩ tim mạch trước khi gây mê, phẫu thuật hoặc điều trị nha khoa. Một số bệnh nhân cần kháng sinh dự phòng trước một số thủ thuật nha khoa.","Môi, lưỡi hoặc da đột ngột chuyển màu xanh tím hoặc xám, khó thở, ngất, tim đập nhanh bất thường."],
+  cn:["先天性心脏病","静脉输液管内不可有气泡。未问过心脏科医生前，不要自行服用任何药物，包括感冒药。","麻醉、手术或牙科治疗前，请先联系心脏科医生。部分患者在某些牙科治疗前需要预防性抗生素。","嘴唇、舌头或皮肤突然变蓝或变灰、呼吸困难、晕倒、心跳异常急速。"]},
+ g6pd:{zh:["G6PD 缺乏症（蠶豆症）"],en:["G6PD deficiency (favism)"],ja:["G6PD欠損症（ソラマメ中毒）"],ko:["G6PD 결핍증(잠두중독증)"],th:["ภาวะพร่องเอนไซม์ G6PD (โรคแพ้ถั่วปากอ้า)"],vi:["Thiếu men G6PD (favism)"],cn:["G6PD缺乏症（蚕豆病）"]},
+ thal:{
+  zh:["地中海貧血","鐵質補充劑（除非醫生確認缺鐵）。血紅蛋白 H 病患者亦須避免氧化性藥物，例如磺胺類藥物及部分抗瘧疾藥。","嚴重程度因人而異，部分患者需要定期輸血。請問清楚是否已切除脾臟：已切除者如發燒，須當作急症處理。","發燒（尤其已切除脾臟者）、突然面色蒼白、皮膚或眼白發黃、尿液呈深茶色、呼吸困難、劇烈腹痛。"],
+  en:["Thalassaemia","Iron supplements (unless a doctor confirms iron deficiency). Patients with haemoglobin H disease should also avoid oxidant drugs, e.g. sulfonamides and some antimalarials.","Severity varies. Some patients need regular blood transfusions. Ask whether the spleen has been removed: if so, treat any fever as an emergency.","Fever (especially if the spleen has been removed), sudden paleness, yellow skin or eyes, dark tea-coloured urine, trouble breathing, severe tummy pain."],
+  ja:["サラセミア（地中海貧血）","鉄剤（医師が鉄欠乏を確認した場合を除く）。ヘモグロビンH病の患者は、サルファ剤や一部の抗マラリア薬などの酸化作用のある薬も避けてください。","重症度は人により異なり、定期的な輸血が必要な患者もいます。脾臓を摘出しているか確認し、摘出している場合の発熱は緊急として対応してください。","発熱（特に脾臓摘出後）、急な顔面蒼白、皮膚や白目の黄染、濃い茶色の尿、呼吸困難、激しい腹痛。"],
+  ko:["지중해빈혈","철분제(의사가 철 결핍을 확인한 경우 제외). 헤모글로빈 H병 환자는 설폰아마이드계 약물, 일부 항말라리아제 등 산화성 약물도 피해야 합니다.","중증도는 환자마다 다르며 일부는 정기적인 수혈이 필요합니다. 비장을 절제했는지 확인하고, 절제한 환자의 발열은 응급으로 처치해 주세요.","발열(특히 비장을 절제한 경우), 갑자기 창백해짐, 피부나 눈 흰자가 노랗게 변함, 진한 갈색 소변, 호흡 곤란, 심한 복통."],
+  th:["โรคธาลัสซีเมีย","ยาเสริมธาตุเหล็ก (เว้นแต่แพทย์ยืนยันว่าขาดธาตุเหล็ก) ผู้ป่วยโรคฮีโมโกลบินเอชต้องหลีกเลี่ยงยาที่มีฤทธิ์ออกซิแดนท์ด้วย เช่น ยากลุ่มซัลโฟนาไมด์และยาต้านมาลาเรียบางชนิด","ความรุนแรงต่างกันในแต่ละคน บางรายต้องรับเลือดเป็นประจำ โปรดถามว่าเคยตัดม้ามหรือไม่ หากตัดม้ามแล้วและมีไข้ ให้ถือเป็นภาวะฉุกเฉิน","มีไข้ (โดยเฉพาะผู้ที่ตัดม้ามแล้ว) หน้าซีดอย่างกะทันหัน ผิวหรือตาขาวเหลือง ปัสสาวะสีเข้มคล้ายชา หายใจลำบาก ปวดท้องรุนแรง"],
+  vi:["Bệnh tan máu bẩm sinh (Thalassemia)","Thuốc bổ sung sắt (trừ khi bác sĩ xác nhận thiếu sắt). Bệnh nhân mắc bệnh huyết sắc tố H cũng cần tránh các thuốc có tính oxy hóa, ví dụ sulfonamide và một số thuốc sốt rét.","Mức độ nặng nhẹ khác nhau, một số bệnh nhân cần truyền máu định kỳ. Hãy hỏi bệnh nhân đã cắt lách chưa: nếu đã cắt lách mà bị sốt thì phải xử trí như cấp cứu.","Sốt (đặc biệt nếu đã cắt lách), đột ngột xanh xao, vàng da hoặc vàng mắt, nước tiểu sẫm màu như nước trà, khó thở, đau bụng dữ dội."],
+  cn:["地中海贫血","铁质补充剂（除非医生确认缺铁）。血红蛋白H病患者也须避免氧化性药物，例如磺胺类药物及部分抗疟药。","严重程度因人而异，部分患者需要定期输血。请问清楚是否已切除脾脏：已切除者如发烧，须当作急症处理。","发烧（尤其已切除脾脏者）、突然面色苍白、皮肤或眼白发黄、尿液呈深茶色、呼吸困难、剧烈腹痛。"]},
+ hemo:{
+  zh:["血友病","阿士匹靈（Aspirin）、布洛芬（Ibuprofen）及其他非類固醇消炎藥。避免肌肉注射，除非血液科醫生同意。","懷疑嚴重出血時，應盡快補充凝血因子，不要因等候檢查而延誤。手術、拔牙或腰椎穿刺前，請先聯絡血液科醫生。","任何頭部受傷、劇烈頭痛、嘔吐、不尋常渴睡、流血不止、關節腫痛、受傷後頸部或腹部疼痛。"],
+  en:["Haemophilia","Aspirin, ibuprofen and other NSAIDs. No intramuscular injections unless the haematologist agrees.","If serious bleeding is suspected, give clotting factor promptly. Do not delay it for tests. Contact the haematologist before surgery, tooth extraction or lumbar puncture.","Any head injury, severe headache, vomiting, unusual sleepiness, bleeding that does not stop, swollen painful joint, neck or tummy pain after an injury."],
+  ja:["血友病","アスピリン、イブプロフェン、その他の非ステロイド性抗炎症薬（NSAIDs）。血液専門医の同意がない限り、筋肉注射は避けてください。","重い出血が疑われる場合は、検査を待たずに速やかに凝固因子を補充してください。手術・抜歯・腰椎穿刺の前に血液専門医に連絡してください。","頭部のけがすべて、激しい頭痛、嘔吐、異常な眠気、止まらない出血、関節の腫れと痛み、けがの後の首や腹部の痛み。"],
+  ko:["혈우병","아스피린, 이부프로펜 및 기타 비스테로이드성 소염제(NSAIDs). 혈액 전문의가 동의하지 않는 한 근육 주사를 피해 주세요.","심한 출혈이 의심되면 검사 때문에 지체하지 말고 신속히 응고인자를 투여해 주세요. 수술, 발치, 요추 천자 전에 혈액 전문의에게 연락해 주세요.","모든 머리 부상, 심한 두통, 구토, 비정상적인 졸림, 멈추지 않는 출혈, 관절이 붓고 아픔, 다친 후 목이나 배의 통증."],
+  th:["โรคฮีโมฟีเลีย","แอสไพริน ไอบูโพรเฟน และยาแก้อักเสบกลุ่ม NSAIDs อื่น ๆ ห้ามฉีดยาเข้ากล้ามเนื้อ เว้นแต่แพทย์โรคเลือดเห็นชอบ","หากสงสัยว่ามีเลือดออกรุนแรง ให้แฟกเตอร์การแข็งตัวของเลือดโดยเร็ว อย่ารอผลตรวจ โปรดติดต่อแพทย์โรคเลือดก่อนผ่าตัด ถอนฟัน หรือเจาะหลัง","ศีรษะได้รับบาดเจ็บทุกกรณี ปวดศีรษะรุนแรง อาเจียน ง่วงซึมผิดปกติ เลือดไหลไม่หยุด ข้อบวมและปวด ปวดคอหรือปวดท้องหลังได้รับบาดเจ็บ"],
+  vi:["Bệnh máu khó đông (Hemophilia)","Aspirin, ibuprofen và các thuốc chống viêm không steroid (NSAID) khác. Không tiêm bắp trừ khi bác sĩ huyết học đồng ý.","Nếu nghi ngờ chảy máu nặng, hãy bổ sung yếu tố đông máu ngay, không trì hoãn để chờ xét nghiệm. Liên hệ bác sĩ huyết học trước khi phẫu thuật, nhổ răng hoặc chọc dò tủy sống.","Mọi chấn thương đầu, đau đầu dữ dội, nôn, buồn ngủ bất thường, chảy máu không cầm, khớp sưng đau, đau cổ hoặc đau bụng sau chấn thương."],
+  cn:["血友病","阿司匹林（Aspirin）、布洛芬（Ibuprofen）及其他非甾体抗炎药。避免肌肉注射，除非血液科医生同意。","怀疑严重出血时，应尽快补充凝血因子，不要因等候检查而延误。手术、拔牙或腰椎穿刺前，请先联系血液科医生。","任何头部受伤、剧烈头痛、呕吐、异常嗜睡、流血不止、关节肿痛、受伤后颈部或腹部疼痛。"]},
+ cah:{
+  zh:["先天性腎上腺增生症","切勿自行停用或漏服類固醇藥物（例如氫化可體松 Hydrocortisone）。","患者依賴類固醇。發燒、受傷或手術時，須按醫生指示增加劑量。如嘔吐至無法服藥或情況嚴重，須立即注射氫化可體松，不可延誤。","持續嘔吐或腹瀉、昏昏欲睡、叫不醒、面色蒼白及皮膚濕冷、抽搐、嚴重受傷。"],
+  en:["Congenital adrenal hyperplasia (CAH)","Never stop or miss steroid medicine (e.g. hydrocortisone).","This patient is steroid dependent. The dose must be increased as directed by the doctor during fever, injury or surgery. If vomiting prevents oral doses, or the patient is seriously ill, give a hydrocortisone injection immediately. Do not delay.","Repeated vomiting or diarrhoea, drowsiness, cannot be woken, pale and clammy skin, seizure, serious injury."],
+  ja:["先天性副腎過形成症","ステロイド薬（ヒドロコルチゾンなど）を絶対に中止したり、飲み忘れたりしないでください。","ステロイド依存の患者です。発熱・けが・手術の際は、医師の指示に従って増量が必要です。嘔吐で内服できない場合や重症の場合は、直ちにヒドロコルチゾンを注射してください。遅らせないでください。","繰り返す嘔吐や下痢、ぐったりして眠そう、呼びかけても起きない、顔面蒼白で皮膚が冷たく湿っている、けいれん、大きなけが。"],
+  ko:["선천성 부신 과형성증","스테로이드 약(예: 하이드로코르티손)을 절대로 중단하거나 거르지 마세요.","스테로이드 의존 환자입니다. 발열, 부상, 수술 시에는 의사의 지시에 따라 용량을 늘려야 합니다. 구토로 약을 먹을 수 없거나 상태가 심하면 지체 없이 즉시 하이드로코르티손을 주사해 주세요.","반복되는 구토나 설사, 몹시 졸려 함, 깨워도 일어나지 않음, 창백하고 축축한 피부, 경련, 심한 부상."],
+  th:["ภาวะต่อมหมวกไตหนาตัวแต่กำเนิด (CAH)","ห้ามหยุดหรือขาดยาสเตียรอยด์โดยเด็ดขาด (เช่น ไฮโดรคอร์ติโซน)","ผู้ป่วยต้องพึ่งยาสเตียรอยด์ เมื่อมีไข้ บาดเจ็บ หรือผ่าตัด ต้องเพิ่มขนาดยาตามคำสั่งแพทย์ หากอาเจียนจนกินยาไม่ได้หรืออาการหนัก ให้ฉีดไฮโดรคอร์ติโซนทันที ห้ามล่าช้า","อาเจียนหรือท้องเสียซ้ำ ๆ ซึม ปลุกไม่ตื่น หน้าซีดและตัวเย็นชื้น ชัก บาดเจ็บรุนแรง"],
+  vi:["Tăng sản thượng thận bẩm sinh (CAH)","Tuyệt đối không ngừng hoặc bỏ liều thuốc steroid (ví dụ hydrocortisone).","Bệnh nhân phụ thuộc steroid. Khi sốt, chấn thương hoặc phẫu thuật, phải tăng liều theo chỉ định của bác sĩ. Nếu nôn không uống được thuốc hoặc bệnh nặng, phải tiêm hydrocortisone ngay lập tức, không trì hoãn.","Nôn hoặc tiêu chảy nhiều lần, lơ mơ, gọi không tỉnh, da nhợt nhạt và lạnh ẩm, co giật, chấn thương nặng."],
+  cn:["先天性肾上腺皮质增生症","切勿自行停用或漏服类固醇药物（例如氢化可的松 Hydrocortisone）。","患者依赖类固醇。发烧、受伤或手术时，须按医生指示增加剂量。如呕吐至无法服药或情况严重，须立即注射氢化可的松，不可延误。","持续呕吐或腹泻、昏昏欲睡、叫不醒、面色苍白及皮肤湿冷、抽搐、严重受伤。"]},
+ hypo:{
+  zh:["先天性甲狀腺功能低下症","切勿自行停用甲狀腺素（Levothyroxine）。大豆製品、鐵劑及鈣劑會影響吸收，須與藥物分開服用，相隔時間請問醫生。","患者需要每天服藥，住院期間請繼續給藥。","異常渴睡或難以喚醒、體溫過低、呼吸困難、不肯進食。"],
+  en:["Congenital hypothyroidism","Do not stop thyroid medicine (levothyroxine) without medical advice. Soy products, iron and calcium affect absorption, so keep them apart from the medicine. Ask the doctor how long to wait.","The patient needs this medicine every day. Please continue it during any hospital stay.","Unusual sleepiness or hard to wake, low body temperature, trouble breathing, refusing to eat."],
+  ja:["先天性甲状腺機能低下症","甲状腺ホルモン薬（レボチロキシン）を自己判断で中止しないでください。大豆製品・鉄剤・カルシウム剤は吸収に影響するため、薬と時間を空けてください。間隔は医師に確認してください。","毎日の服薬が必要です。入院中も継続してください。","異常な眠気や起こしても起きにくい、低体温、呼吸困難、食べたがらない。"],
+  ko:["선천성 갑상선 기능 저하증","갑상선 호르몬제(레보티록신)를 임의로 중단하지 마세요. 콩 제품, 철분제, 칼슘제는 흡수에 영향을 주므로 약과 시간 간격을 두어야 합니다. 간격은 의사에게 확인하세요.","매일 약을 복용해야 합니다. 입원 중에도 계속 투여해 주세요.","비정상적으로 졸려 하거나 깨우기 어려움, 저체온, 호흡 곤란, 먹으려 하지 않음."],
+  th:["ภาวะพร่องไทรอยด์ฮอร์โมนแต่กำเนิด","ห้ามหยุดยาไทรอยด์ (เลโวไทรอกซีน) เอง ผลิตภัณฑ์จากถั่วเหลือง ธาตุเหล็ก และแคลเซียมมีผลต่อการดูดซึมยา ต้องเว้นระยะห่างจากยา โปรดถามแพทย์ว่าควรห่างนานเท่าใด","ผู้ป่วยต้องกินยาทุกวัน โปรดให้ยาต่อเนื่องระหว่างนอนโรงพยาบาล","ง่วงซึมผิดปกติหรือปลุกยาก ตัวเย็นผิดปกติ หายใจลำบาก ไม่ยอมกินอาหาร"],
+  vi:["Suy giáp bẩm sinh","Không tự ý ngừng thuốc tuyến giáp (levothyroxine). Sản phẩm từ đậu nành, sắt và canxi ảnh hưởng đến hấp thu, cần dùng cách xa thuốc. Hãy hỏi bác sĩ cần cách bao lâu.","Bệnh nhân cần uống thuốc mỗi ngày. Vui lòng tiếp tục cho thuốc khi nằm viện.","Buồn ngủ bất thường hoặc khó đánh thức, thân nhiệt thấp, khó thở, bỏ ăn."],
+  cn:["先天性甲状腺功能减退症","切勿自行停用甲状腺素（左甲状腺素 Levothyroxine）。大豆制品、铁剂及钙剂会影响吸收，须与药物分开服用，相隔时间请问医生。","患者需要每天服药，住院期间请继续给药。","异常嗜睡或难以唤醒、体温过低、呼吸困难、不肯进食。"]},
+ pku:{
+  zh:["苯丙酮尿症（PKU）","阿斯巴甜（Aspartame，E951），包括含有它的藥物、飲品及食物。高蛋白質食物，例如肉、魚、蛋、奶類、豆類及果仁。","患者須持續特殊飲食及特殊配方奶粉。處方前請檢查藥物是否含阿斯巴甜，但不要因此延誤緊急治療。生病或需要禁食時，請聯絡代謝科醫生。","持續嘔吐、不肯進食或飲用特殊配方奶粉、異常渴睡、抽搐。"],
+  en:["Phenylketonuria (PKU)","Aspartame (E951), including in medicines, drinks and food. High-protein foods such as meat, fish, eggs, dairy, beans and nuts.","The patient must stay on the special diet and special formula. Check whether medicines contain aspartame, but do not delay emergency treatment because of this. Contact the metabolic doctor if the patient is ill or needs to fast.","Repeated vomiting, refusing food or the special formula, unusual sleepiness, seizure."],
+  ja:["フェニルケトン尿症（PKU）","アスパルテーム（E951。薬・飲料・食品に含まれるものも）。肉、魚、卵、乳製品、豆類、ナッツなどの高たんぱく食品。","特別な食事療法と特殊ミルクの継続が必要です。薬にアスパルテームが含まれていないか確認してください。ただし、そのために緊急治療を遅らせないでください。病気や絶食の際は代謝専門医に連絡してください。","繰り返す嘔吐、食事や特殊ミルクを受けつけない、異常な眠気、けいれん。"],
+  ko:["페닐케톤뇨증(PKU)","아스파탐(E951, 약·음료·식품에 든 것 포함). 고기, 생선, 달걀, 유제품, 콩류, 견과류 등 고단백 식품.","특수 식이와 특수 분유를 계속해야 합니다. 약에 아스파탐이 들어 있는지 확인하되, 그 때문에 응급 치료를 늦추지 마세요. 아프거나 금식이 필요하면 대사 질환 전문의에게 연락해 주세요.","반복되는 구토, 음식이나 특수 분유를 거부함, 비정상적인 졸림, 경련."],
+  th:["โรคฟีนิลคีโตนูเรีย (PKU)","แอสปาร์แตม (E951) รวมถึงที่อยู่ในยา เครื่องดื่ม และอาหาร อาหารโปรตีนสูง เช่น เนื้อสัตว์ ปลา ไข่ ผลิตภัณฑ์นม ถั่วต่าง ๆ","ผู้ป่วยต้องกินอาหารเฉพาะโรคและนมสูตรพิเศษอย่างต่อเนื่อง โปรดตรวจสอบว่ายามีแอสปาร์แตมหรือไม่ แต่อย่าให้การรักษาฉุกเฉินล่าช้าเพราะเหตุนี้ หากป่วยหรือต้องงดอาหาร โปรดติดต่อแพทย์โรคเมแทบอลิก","อาเจียนซ้ำ ๆ ไม่ยอมกินอาหารหรือนมสูตรพิเศษ ง่วงซึมผิดปกติ ชัก"],
+  vi:["Phenylketon niệu (PKU)","Aspartame (E951), kể cả trong thuốc, đồ uống và thực phẩm. Thực phẩm giàu đạm như thịt, cá, trứng, sữa, các loại đậu và hạt.","Bệnh nhân phải duy trì chế độ ăn và sữa công thức đặc biệt. Hãy kiểm tra thuốc có chứa aspartame không, nhưng không vì vậy mà trì hoãn điều trị cấp cứu. Liên hệ bác sĩ chuyên khoa chuyển hóa khi bệnh nhân bị ốm hoặc cần nhịn ăn.","Nôn nhiều lần, bỏ ăn hoặc không chịu uống sữa công thức đặc biệt, buồn ngủ bất thường, co giật."],
+  cn:["苯丙酮尿症（PKU）","阿斯巴甜（Aspartame，E951），包括含有它的药物、饮品及食物。高蛋白质食物，例如肉、鱼、蛋、奶类、豆类及坚果。","患者须持续特殊饮食及特殊配方奶粉。处方前请检查药物是否含阿斯巴甜，但不要因此延误紧急治疗。生病或需要禁食时，请联系代谢科医生。","持续呕吐、不肯进食或饮用特殊配方奶粉、异常嗜睡、抽搐。"]}
+};
+var FIELDS = [["name",1],["dob",0],["wt",0],["bt",0],["pp",0],["dr",0],["dp",0],["med",1],["alg",1],["ins",1]];
+
+/* ================= state ================= */
+var KEY="medical-card-v2";
+var state={lang:"en",alsoEn:false,conds:[],vals:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(s){if(s.lang==="none"||FL[s.lang])state.lang=s.lang;state.alsoEn=!!s.alsoEn;state.conds=(s.conds||[]).filter(function(c){return c==="custom"||CONDS[c];});state.vals=s.vals||{};}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+/* ================= render ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function langs(){
+  var a=state.lang==="none"?[]:[state.lang];
+  if(state.alsoEn&&a.length&&state.lang!=="en")a.push("en");
+  return a;
+}
+// get(k) returns the text for language key k; "zh" is always shown first
+function blocks(get,cls){return langs().map(function(k){return '<div class="'+cls+'" lang="'+FL[k].code+'">'+esc(get(k))+'</div>';}).join("");}
+function inline(get){return langs().map(function(k){return ' / <span lang="'+FL[k].code+'">'+esc(get(k))+'</span>';}).join("");}
+function head(get){return '<div class="sh"><span class="zh">'+esc(get("zh"))+'</span>'+langs().map(function(k){return '<span class="fl" lang="'+FL[k].code+'">'+esc(get(k))+'</span>';}).join("")+'</div>';}
+function text(get){return '<div class="zh-t">'+esc(get("zh"))+'</div>'+blocks(get,"fl-t");}
+function sec(hget,body,cls){return '<div class="sec '+(cls||"")+'">'+head(hget)+body+'</div>';}
+function L(k){return k==="zh"?ZH:FL[k];}
+function g(p){return function(k){return G[k][p];};}
+function h(p){return function(k){return L(k).h[p];};}
+function l(p){return function(k){return L(k)[p];};}
+
+function g6pd(){
+  var o=sec(h("food"),text(l("food"))), d='';
+  ["abx","mal","spa","hos"].forEach(function(c){
+    d+='<div class="grp">'+esc(ZH.cls[c])+inline(function(k){return FL[k].cls[c];})+'</div><div class="grid2">';
+    DRUGS.forEach(function(x){if(x.c===c)d+='<div class="it"><div class="nm">'+esc(x.zh)+'</div><div class="la">'+esc(x.inn)+'</div></div>';});
+    d+='</div>';
+  });
+  d+='<div class="fl-t">'+esc(STAR.zh)+inline(function(k){return STAR[k];})+'</div>'+text(l("fever"));
+  o+=sec(h("drug"),d);
+  d='<div class="grid2">';
+  HERBS.forEach(function(x){
+    var loc=langs().map(function(k){var n=FL[k].herbName[x.k];return n?' <span lang="'+FL[k].code+'">'+esc(n)+'</span>':'';}).join("");
+    d+='<div class="it"><div class="nm">'+esc(x.zh)+loc+'</div><div class="la">'+esc(x.py)+' · '+esc(x.la)+'</div></div>';
+  });
+  o+=sec(h("herb"),d+'</div>'+text(l("herbNote")));
+  o+=sec(h("chem"),text(l("chem")));
+  o+=sec(h("warn"),text(l("warnTxt")),"warn");
+  return o+'<div class="sec foot">'+esc(ZH.foot)+blocks(l("foot"),"")+'</div>';
+}
+function condition(c){
+  var t=CONDS[c], at=function(i){return function(k){return t[k][i];};};
+  return sec(g("avoid"),text(at(1)))+sec(g("care"),text(at(2)))+sec(h("warn"),text(at(3)),"warn");
+}
+function custom(){
+  return [["c_avoid",g("avoid")],["c_care",g("care")],["c_warn",h("warn"),"warn"]].map(function(x){
+    var v=(state.vals[x[0]]||"").trim();
+    return v?sec(x[1],'<div class="own">'+esc(v)+'</div>',x[2]):'';
+  }).join("");
+}
+function field(k,full,label){
+  return '<div class="f'+(full?' full':'')+'"><label for="f_'+k+'"><b>'+esc(label("zh"))+'</b>'+inline(label)+'</label><input id="f_'+k+'" data-k="'+k+'" autocomplete="off" value="'+esc(state.vals[k]||"")+'"></div>';
+}
+function render(){
+  var on=Object.keys(CONDS).filter(function(c){return state.conds.indexOf(c)>=0;});
+  var hasCustom=state.conds.indexOf("custom")>=0, cname=(state.vals.c_name||"").trim();
+  var o='<div class="banner"><div class="t1">'+esc(G.zh.t)+'</div>'+blocks(g("t"),"t2")+'<ul>';
+  on.forEach(function(c){o+='<li>'+esc(CONDS[c].zh[0])+'<span>'+inline(function(k){return CONDS[c][k][0];})+'</span></li>';});
+  if(hasCustom&&cname)o+='<li>'+esc(cname)+'</li>';
+  o+='</ul></div><div class="alert"><div class="zh">'+esc(G.zh.key)+'</div>'+blocks(g("key"),"fl")+'</div>';
+  o+=sec(h("pt"),'<div class="fields">'+FIELDS.map(function(f){
+    return field(f[0],f[1],function(k){return f[0]==="med"?G[k].med:L(k).f[f[0]];});
+  }).join("")+'</div>');
+  if(!on.length&&!hasCustom)o+='<div class="empty">請先在上方選擇病症</div>';
+  var many=on.length+(hasCustom?1:0)>1;
+  on.forEach(function(c){
+    if(many)o+='<div class="cond">'+esc(CONDS[c].zh[0])+'<span>'+inline(function(k){return CONDS[c][k][0];})+'</span></div>';
+    o+=c==="g6pd"?g6pd():condition(c);
+  });
+  if(hasCustom){if(many&&cname)o+='<div class="cond">'+esc(cname)+'</div>';o+=custom();}
+  o+=sec(g("conf"),'<div class="fields">'+field("sig",0,l("sig"))+field("sdate",0,l("date"))+'</div>');
+  o+='<div class="sec foot">'+esc(G.zh.foot)+blocks(g("foot"),"")+'</div>';
+  $("card").innerHTML=o;
+  $("custom").hidden=!hasCustom;
+  $("enRow").hidden=state.lang==="en"||state.lang==="none";
+}
+
+/* ================= wiring ================= */
+function syncPanel(){
+  document.querySelectorAll("#conds input").forEach(function(i){i.checked=state.conds.indexOf(i.value)>=0;});
+  document.querySelectorAll("#custom [data-k]").forEach(function(i){i.value=state.vals[i.getAttribute("data-k")]||"";});
+}
+$("conds").innerHTML=Object.keys(CONDS).map(function(c){return [c,CONDS[c].zh[0]];}).concat([["custom","其他（自行填寫）"]])
+  .map(function(x){return '<label><input type="checkbox" value="'+x[0]+'"><span>'+esc(x[1])+'</span></label>';}).join("");
+$("conds").addEventListener("change",function(){
+  state.conds=[].map.call(document.querySelectorAll("#conds input:checked"),function(i){return i.value;});save();render();
+});
+$("lang").innerHTML='<option value="none">只要中文</option>'+Object.keys(FL).map(function(k){return '<option value="'+k+'">'+FL[k].name+'</option>';}).join("");
+$("lang").value=state.lang;
+$("lang").addEventListener("change",function(){state.lang=this.value;save();render();});
+$("alsoEn").checked=state.alsoEn;
+$("alsoEn").addEventListener("change",function(){state.alsoEn=this.checked;save();render();});
+$("custom").addEventListener("input",function(e){state.vals[e.target.getAttribute("data-k")]=e.target.value;save();render();});
+$("card").addEventListener("input",function(e){state.vals[e.target.getAttribute("data-k")]=e.target.value;save();});
+$("btnPrint").addEventListener("click",function(){
+  if(!state.conds.length){alert("請先選擇病症");$("conds").scrollIntoView({block:"center"});return;}
+  window.print();
+});
+$("btnClear").addEventListener("click",function(){
+  if(!confirm("清除所有已填寫的資料及病症選擇？"))return;
+  state.vals={};state.conds=[];save();syncPanel();render();
+});
+syncPanel();render();
+</script>
+</body>
+</html>
