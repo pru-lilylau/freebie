@@ -1,34 +1,50 @@
-<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>免費 Prompts｜Lily Lau</title>
 <style>
-body{margin:0;background:#fff8ee;color:#4a2c20;font-family:"PingFang TC","PingFang HK",sans-serif}
-main{max-width:820px;margin:0 auto;padding:32px 20px 60px}
-h1{font-family:"Songti TC",serif;font-size:34px;margin:0 0 8px}
-.sub{color:#8a6a55;margin-bottom:28px}
-.card{background:#fffdf8;border:1px solid #e8d5b5;border-radius:16px;padding:22px;margin:18px 0}
-h2{font-family:"Songti TC",serif;margin:0 0 8px}
-pre{white-space:pre-wrap;background:#fff8ee;border:1px solid #e8d5b5;border-radius:12px;padding:14px;font-size:13px;line-height:1.6;max-height:260px;overflow:auto}
-button{background:#c9a227;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:15px;cursor:pointer}
-a{color:#a8841a}
-</style></head><body><main>
-<h1>免費 Prompts</h1><p class="sub">拎去用，改成你自己嘅版本。@pru_lilylau</p>
+body{margin:0;background:#fff8ee;color:#4a2c20;font-family:PingFang TC,PingFang HK,sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1,h2{font-family:"Songti TC",serif;line-height:1.3}
+h1{font-size:42px;margin:12px 0} h2{font-size:28px;margin:48px 0 12px;border-top:2px solid #d9b36a;padding-top:32px}
+.kicker{color:#b8860b;letter-spacing:.15em;font-size:13px}
+.card{background:#fffdf8;border:1px solid #e8dcc3;border-radius:16px;padding:24px;margin:20px 0}
+pre{background:#3a2418;color:#fff3d6;padding:20px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;overflow:auto}
+button{background:#c9a227;color:#fff;border:0;padding:12px 24px;border-radius:999px;font-size:16px;cursor:pointer}
+video{width:100%;border-radius:16px;background:#000}
+.cta{text-align:center;background:#fffdf8;border:1px solid #e8dcc3;border-radius:16px;padding:32px;margin-top:48px}
+a{color:#b8860b}
+</style></head><body><div class="wrap">
+<p class="kicker">FREE PROMPTS · 免費拎</p>
+<h1>用一張相，將自己放落條片度</h1>
+<p>呢度係我自己用緊嘅 AI 影片 prompts，免費俾你拎去試。唔使識剪片，上傳相、貼 prompt、生成就得。下面兩個係我最近整嘅香港版本。</p>
 
-<section class="card"><h2>香港 Incursion 影片</h2>
-<p>媽媽拖住仔仔喺尖沙咀維港，倒轉香港壓落嚟，最尾太空兩個地球撞埋。無膠凳版，分 A／B 兩段生成再剪接。</p>
-<pre id="p1">A段主片 4:3：@image1 媽媽、@image2 仔仔、@image3 尖沙咀維港。媽媽拖住仔仔行向鏡頭，望住倒轉港島，行到欄杆邊企定抱住仔仔，倒轉香港成體壓落真香港，白光衝向鏡頭填滿畫面。無膠凳、無單棟建築物跌落。
-B段太空結尾 4:3：白光拉後到太空，兩個地球上下撞埋，行星級爆炸光芒填滿畫面，冇人。
-完整 prompt 見 prompts/hong-kong-incursion.md</pre>
-<button onclick="copy('p1',this)">複製 Prompt</button> <a href="prompts/hong-kong-incursion.md">完整版</a></section>
+<h2>1. 香港 Incursion｜維港末日</h2>
+<p>以前拍拖，Marvel 係節目。而家有咗小朋友，睇到末日降臨，諗嘅唔再係邊個會贏。呢段係媽媽拖住仔仔企喺尖沙咀維港邊，望住倒轉香港壓落嚟。</p>
+<div class="card"><strong>參考效果</strong><p>尖沙咀海濱、維港、IFC 同中銀大廈、紅色摩天輪，倒轉港島由天壓落嚟，最後太空兩個地球撞埋。無膠凳，企欄杆邊。</p></div>
+<p><strong>點用：</strong>@image1 媽媽、@image2 仔仔、@image3 維港場景。A段主片、B段太空結尾分開生成，A段白光嗰格接B段。</p>
+<h3>The Prompt in One Go</h3>
+<pre id="p1">A cinematic one-take video, 13 seconds, 4:3, handheld, photorealistic, no cuts.
+Mother @image1: Hong Kong woman 30s, 165cm, 54kg, light brown shoulder bob full fringe, oval face, large dark eyes. Same front side back every size.
+Son @image2: 3yo, 100cm, 15kg, short dark hair, round cheeks. Same every size.
+Clothes: mother cream cardigan, white tee, light blue jeans, white sneakers. Son striped top, denim overalls.
+Scene @image3: Tsim Sha Tsui waterfront dusk, Victoria Harbour, IFC right, Bank of China left, red Observation Wheel centre.
+Upside-down Hong Kong Island descends as whole landmass, no single building falls.
+0-3s walk towards camera holding hand, wet eyes fear. 3-6s past camera to railing, no stool. 6-8s stand at railing arm around son. 8-12s watch two Hong Kongs collide, hug closer. 12-13s white-gold flash rushes to camera, end white.
+Then B clip 5s space: two Earths collide, golden shockwave to camera.
+Negative: no stool, no chair, no sitting, no cartoon, no face change, no dialogue, no text.</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p1').innerText);this.textContent='已複製 ✓'">複製 Prompt</button>
 
-<section class="card"><h2>做咗媽媽之後，先明原來我都仲係媽媽個女</h2>
-<p>真人版慢節奏短片：放工攰媽媽、扭計仔仔、婆婆拎湯入嚟接手。</p>
-<pre id="p2">Photorealistic live-action, vertical 9:16, Hong Kong flat night, slow emotional pacing.
-Mother @image1 light brown bob fringe, son @image2 3yo denim overalls, grandmother grey bun floral blouse soup flask.
-Mother home exhausted, son clings fussing, sofa tears slowly. Grandmother arrives, bath/story for son, mother sleeps, grandmother covers blanket. Mother wakes, grandmother+son asleep armchair.
-End text: 做咗媽媽之後，先明原來我都仲係媽媽個女。
-完整 prompt 見 prompts/mother-needs-mother.md</pre>
-<button onclick="copy('p2',this)">複製 Prompt</button> <a href="prompts/mother-needs-mother.md">完整版</a></section>
-</main><script>
-function copy(id,btn){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>btn.textContent='已複製 ✓')}
-</script></body></html>
+<h2>2. 做咗媽媽之後，先明原來我都仲係媽媽個女</h2>
+<p>真人版，慢節奏。媽媽放工攰到喊，婆婆拎湯嚟接手湊仔，媽媽瞓著，醒返見婆婆同仔仔一齊瞓著。</p>
+<div class="card"><strong>參考效果</strong><p>香港屋企夜晚暖燈光，長鏡頭停留、呼吸聲、眼淚慢慢跌，唔好快剪。</p></div>
+<p><strong>點用：</strong>@image1 媽媽、@image2 3歲仔仔，分3段生成再剪埋。</p>
+<h3>The Prompt in One Go</h3>
+<pre id="p2">Photorealistic live-action, vertical 9:16, Hong Kong flat night, warm lamp, slow pacing, long holds, pauses, breathing, sparse piano, no dialogue.
+Mother @image1 light brown bob fringe. Son @image2 3yo denim overalls. Grandmother grey bun, floral blouse, soup flask.
+Clip1: mother home late exhausted, son clings fussing, tries smile cannot, sits sofa, tears form, one falls.
+Clip2: grandmother arrives soup, takes son bath/story, mother sleeps sofa.
+Clip3: grandmother covers mother blanket, mother wakes finds grandmother+son asleep armchair, wet eyes. End text: 做咗媽媽之後，先明原來我都仲係媽媽個女。
+Negative: no animation, no cartoon, no fast cuts, no face change.</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p2').innerText);this.textContent='已複製 ✓'">複製 Prompt</button>
+
+<div class="cta"><h2 style="border:0;margin-top:0">That's it!</h2><p>整好你版本，tag返我 <a href="https://www.instagram.com/pru_lilylau/">@pru_lilylau</a>，我想睇你哋嘅故事。</p></div>
+</div></body></html>
