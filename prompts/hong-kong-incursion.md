@@ -5,9 +5,9 @@
 ```text
 A cinematic one-take video, 16 seconds, handheld camera, photorealistic, no cuts.
 
-CHARACTER ANCHOR — MOTHER @image1: Hong Kong woman in her 30s, 165cm, 54kg, slim build. Exactly the face, hair and skin from @image1: light brown shoulder-length straight bob with full straight fringe, ends just above shoulders, oval face, soft jawline, fair skin, large dark brown eyes, straight brows, small straight nose, natural pink lips. Same person front, side and back, at every size. From behind: light brown bob silhouette covering neck.
+CHARACTER ANCHOR — MOTHER @image1: Exactly the face, hair and skin from @image1. Same person front, side and back, at every size.
 
-CHARACTER ANCHOR — SON @image2: Hong Kong boy, 3 years old, 100cm, 15kg, toddler proportions. Exactly the face and hair from @image2: short dark brown-black hair with side-swept fringe above ears, round chubby-cheek face, large dark brown eyes, small nose, small pink lips, fair skin. Same person front, side and back, at every size.
+CHARACTER ANCHOR — SON @image2: Exactly the face, hair and skin from @image2. Same person front, side and back, at every size.
 
 CLOTHES — HONG KONG DAILY: Mother @image1 wears cream knit cardigan over white T-shirt, light blue straight jeans, white sneakers, small crossbody bag. Son @image2 wears pastel striped long-sleeve top under blue denim overalls, white sneakers. Do not copy clothes from @image1/@image2 reference photos.
 
